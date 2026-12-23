@@ -33,3 +33,16 @@ values <- c(
   BeforeReport = signed_value(sum(reports$weight * reports$pre))
 )
 writeLines(sprintf("\\newcommand{\\%s}{%s}", names(values), values), file.path(table_dir, "expansion.tex"))
+
+summary <- sprintf(
+  paste(
+    "In the December registry, %d of %d replicated papers contribute to the comparison",
+    "within the same indexed publication and report years. The failed-minus-successful",
+    "difference in annual citation changes is **%+.2f** (95%% interval [%.2f, %.2f]).",
+    "This sample overlaps the original registry."
+  ), primary$papers, nrow(papers), primary$estimate, primary$lower, primary$upper
+)
+write_results(
+  readRDS(file.path(derived_dir, "prepared_data.rds")),
+  readRDS(file.path(derived_dir, "results.rds")), summary
+)

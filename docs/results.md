@@ -1,5 +1,7 @@
 # Citation responses to replication assessments
 
+In the December registry, 463 of 658 replicated papers contribute to the comparison within the same indexed publication and report years. The failed-minus-successful difference in annual citation changes is **-0.84** (95% interval [-2.75, 1.07]). This sample overlaps the original registry.
+
 Five-year pre-report matching yields **565 originals**. The failed-minus-successful contrast is **-0.35 citations per paper per year**, with a 95% interval of **[-2.82, 2.13]**.
 
 The roster has 1068 originals eligible for matching: 568 source-coded successful and 500 failed replications. The shorter window has 1068 completed comparisons. The windows overlap; their sample sizes must not be added.

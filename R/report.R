@@ -1,4 +1,4 @@
-write_results <- function(prepared, matched, results) {
+write_results <- function(prepared, results, update) {
   events <- prepared$registry$events
   eligible <- events[events$status == "candidate_for_matching", ]
   counts <- table(eligible$outcome)
@@ -9,7 +9,7 @@ write_results <- function(prepared, matched, results) {
   coverage <- sprintf("We recovered complete citation histories for %s papers.",
                       format(sum(receipts$status == "complete"), big.mark = ","))
   lines <- c(
-    "# Citation responses to replication assessments", "",
+    "# Citation responses to replication assessments", "", update, "",
     sprintf(
       paste(
         "Five-year pre-report matching yields **%s originals**. The failed-minus-successful contrast",
@@ -69,5 +69,6 @@ write_results <- function(prepared, matched, results) {
     "**%+.2f citations per paper per year** relative to successful replications",
     "(95%% interval [%.2f, %.2f]). Citation trends already differed before publication."
   ), primary$originals, primary$estimate, primary$lower, primary$upper)
-  writeLines(c(readme[seq_len(begin)], headline, readme[seq.int(end, length(readme))]), readme_path)
+  writeLines(c(readme[seq_len(begin)], "", update, "", headline,
+               readme[seq.int(end, length(readme))]), readme_path)
 }

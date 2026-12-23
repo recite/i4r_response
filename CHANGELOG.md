@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0
+
+- Complete citation histories through 2025 for the original draw and add the
+  December FLoRA update with separate entry and exit counts.
+- Compare citation changes after failed and successful replications within
+  publication and report years. Report the within-report comparison separately.
+- Check journal peers and synthetic controls on withheld pre-report years.
+- Generate tables with knitr and kableExtra and keep derived R objects in the
+  downloadable research archive.
+
 ## 0.2.0
 
 - Use an R-only pipeline with numbered stages, reusable functions, `renv`, and

@@ -1,13 +1,16 @@
 # Citation responses to replication assessments
 
 Do citations change after a study is replicated, and does the response differ
-between successful and failed replications? We compare original papers with
-papers from the same journal and publication year, matching on citation histories
-before the replication report.
+between successful and failed replications? We compare papers with different replication
+outcomes directly. We also compare each with papers from the same journal and
+publication year, matching on prior citations.
 
 [Research note (PDF)](ms/main.pdf) · [Results](docs/results.md) · [Research design](docs/study_design.md) · [Data](data/README.md)
 
 <!-- results:start -->
+
+In the December registry, 463 of 658 replicated papers contribute to the comparison within the same indexed publication and report years. The failed-minus-successful difference in annual citation changes is **-0.84** (95% interval [-2.75, 1.07]). This sample overlaps the original registry.
+
 Across **565 originals**, the matched change after failed replications was **-0.35 citations per paper per year** relative to successful replications (95% interval [-2.82, 2.13]). Citation trends already differed before publication.
 <!-- results:end -->
 
@@ -47,7 +50,7 @@ checks in the standard `rocker/r-ver:4.6.0` image.
 | `scripts/04_timing.R`, `scripts/05_pilot.R` | Check report dates and compare candidate pools |
 | `scripts/06_synthetic.R` | Fit synthetic controls and check predictions in two unused years |
 | `scripts/07_figures.R` | Render the plots using `R/theme.R` |
-| `scripts/08_tables.R` | Write manuscript numbers and tables with knitr and kableExtra, then update results |
+| `scripts/08_tables.R` | Write manuscript numbers and tables with knitr and kableExtra |
 | `scripts/09_expanded_attempts.R` | Rebuild the December registry comparison and within-report analysis |
 | `scripts/99_run_all.R` | Run the analysis stages in order |
 | `tabs/` | Generated LaTeX tables and manuscript numbers |
