@@ -16,8 +16,11 @@ api_request <- function(url) {
     httr2::req_user_agent("i4r-response-research/0.2") |>
     httr2::req_timeout(30) |>
     httr2::req_retry(
-      max_tries = 4, retry_on_failure = TRUE,
-      is_transient = function(response) httr2::resp_status(response) %in% c(429, 500, 502, 503, 504)
+      max_tries = 4,
+      retry_on_failure = TRUE,
+      is_transient = function(response) {
+        httr2::resp_status(response) %in% c(429, 500, 502, 503, 504)
+      }
     )
   if (httr2::url_parse(url)$hostname == "api.openalex.org") {
     request <- httr2::req_auth_bearer_token(request, openalex_key())
@@ -42,12 +45,21 @@ write_json_atomic <- function(value, path) {
   dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
   temporary <- tempfile(pattern = ".receipt-", tmpdir = dirname(path))
   on.exit(unlink(temporary), add = TRUE)
-  jsonlite::write_json(value, temporary, auto_unbox = TRUE, pretty = TRUE, null = "null", digits = NA)
+  jsonlite::write_json(
+    value,
+    temporary,
+    auto_unbox = TRUE,
+    pretty = TRUE,
+    null = "null",
+    digits = NA
+  )
   if (!file.rename(temporary, path)) stop("Could not commit receipt")
 }
 
 start_budget <- function(path, max_paid_usd = 0, account = read_account) {
-  if (length(max_paid_usd) != 1L || !is.finite(max_paid_usd) || max_paid_usd < 0) {
+  if (
+    length(max_paid_usd) != 1L || !is.finite(max_paid_usd) || max_paid_usd < 0
+  ) {
     stop("The prepaid cap must be finite and nonnegative")
   }
   previous <- if (file.exists(path)) jsonlite::read_json(path) else list()
@@ -71,19 +83,25 @@ start_budget <- function(path, max_paid_usd = 0, account = read_account) {
 }
 
 save_budget <- function(budget) {
-  write_json_atomic(list(
-    allowed_paid_usd = budget$limit, provider_reported_prepaid_debit = budget$paid,
-    unreconciled_paid_reservations = budget$unreconciled, pending_paid_reservation = budget$pending,
-    daily_usage_increase = budget$daily_used - budget$initial_daily_used,
-    qualification = "Account-level changes; unconfirmed reservations consume the cap and are not verified charges."
-  ), budget$path)
+  write_json_atomic(
+    list(
+      allowed_paid_usd = budget$limit,
+      provider_reported_prepaid_debit = budget$paid,
+      unreconciled_paid_reservations = budget$unreconciled,
+      pending_paid_reservation = budget$pending,
+      daily_usage_increase = budget$daily_used - budget$initial_daily_used,
+      qualification = "Account-level changes; unconfirmed reservations consume the cap and are not verified charges."
+    ),
+    budget$path
+  )
 }
 
 settle_budget <- function(budget) {
   current <- budget$account()
   # Delayed balance updates cannot release reservations or replenish the free allowance.
   reserved <- budget$paid + budget$unreconciled + budget$pending
-  reported <- budget$prior_paid + max(0, budget$initial_balance - current$prepaid_remaining_usd)
+  reported <- budget$prior_paid +
+    max(0, budget$initial_balance - current$prepaid_remaining_usd)
   budget$paid <- max(budget$paid, reported)
   budget$unreconciled <- max(0, reserved - budget$paid)
   budget$free <- min(budget$free, current$daily_remaining_usd)
@@ -94,11 +112,20 @@ settle_budget <- function(budget) {
 }
 
 reserve_request <- function(budget, maximum_cost = 0.0004) {
-  if (is.null(budget)) stop("OpenAlex list requests require a spending guard")
-  if (!is.finite(maximum_cost) || maximum_cost < 0) stop("Invalid request cost")
-  if (budget$requests >= 100L) settle_budget(budget)
+  if (is.null(budget)) {
+    stop("OpenAlex list requests require a spending guard")
+  }
+  if (!is.finite(maximum_cost) || maximum_cost < 0) {
+    stop("Invalid request cost")
+  }
+  if (budget$requests >= 100L) {
+    settle_budget(budget)
+  }
   paid <- max(0, maximum_cost - budget$free)
-  if (budget$paid + budget$unreconciled + budget$pending + paid > budget$limit + 1e-12) {
+  if (
+    budget$paid + budget$unreconciled + budget$pending + paid >
+      budget$limit + 1e-12
+  ) {
     stop("budget_stop")
   }
   budget$free <- max(0, budget$free - maximum_cost)
@@ -109,25 +136,40 @@ reserve_request <- function(budget, maximum_cost = 0.0004) {
 }
 
 cached_json <- function(url, folder, fetch = FALSE, budget = NULL) {
-  path <- file.path(cache_dir, folder, paste0(digest::digest(url, algo = "sha256", serialize = FALSE), ".json"))
+  path <- file.path(
+    cache_dir,
+    folder,
+    paste0(digest::digest(url, algo = "sha256", serialize = FALSE), ".json")
+  )
   receipt_path <- paste0(path, ".source.json")
   if (file.exists(path)) {
-    if (!file.exists(receipt_path)) stop("Missing cache receipt")
+    if (!file.exists(receipt_path)) {
+      stop("Missing cache receipt")
+    }
     receipt <- jsonlite::read_json(receipt_path)
-    if (!identical(receipt$url, url) || receipt$sha256 != digest::digest(file = path, algo = "sha256")) {
+    if (
+      !identical(receipt$url, url) ||
+        receipt$sha256 != digest::digest(file = path, algo = "sha256")
+    ) {
       stop("Cache receipt mismatch")
     }
   } else {
-    if (!fetch) stop("response_not_cached")
-    if (httr2::url_parse(url)$hostname == "api.openalex.org") reserve_request(budget)
+    if (!fetch) {
+      stop("response_not_cached")
+    }
+    if (httr2::url_parse(url)$hostname == "api.openalex.org") {
+      reserve_request(budget)
+    }
     response <- api_request(url) |> httr2::req_perform()
     bytes <- httr2::resp_body_raw(response)
     jsonlite::fromJSON(rawToChar(bytes), simplifyVector = FALSE)
     dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
     writeBin(bytes, path)
     receipt <- list(
-      url = url, retrieved_at = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
-      sha256 = digest::digest(bytes, algo = "sha256", serialize = FALSE), bytes = length(bytes)
+      url = url,
+      retrieved_at = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
+      sha256 = digest::digest(bytes, algo = "sha256", serialize = FALSE),
+      bytes = length(bytes)
     )
     write_json_atomic(receipt, receipt_path)
   }
@@ -135,16 +177,30 @@ cached_json <- function(url, folder, fetch = FALSE, budget = NULL) {
 }
 
 write_metadata_receipts <- function() {
-  files <- list.files(cache_dir, pattern = "\\.source\\.json$", recursive = TRUE, full.names = TRUE)
-  rows <- purrr::map_dfr(files, function(path) {
+  files <- list.files(
+    cache_dir,
+    pattern = "\\.source\\.json$",
+    recursive = TRUE,
+    full.names = TRUE
+  )
+  rows <- purrr::map(files, function(path) {
     receipt <- jsonlite::read_json(path)
     tibble::tibble(
-      source_sha256 = receipt$sha256, source_url = receipt$url, retrieved_at = receipt$retrieved_at,
-      bytes = as.character(receipt$bytes), source_path = sub("\\.source\\.json$", "", path)
+      source_sha256 = receipt$sha256,
+      source_url = receipt$url,
+      retrieved_at = receipt$retrieved_at,
+      bytes = as.character(receipt$bytes),
+      source_path = sub("\\.source\\.json$", "", path)
     )
-  })
+  }) |>
+    purrr::list_rbind()
   old_path <- file.path(source_dir, "metadata_sources.csv")
   old <- if (file.exists(old_path)) read_source(old_path) else rows[0, ]
-  rows$source_path <- sub(paste0(project_root, "/"), "", rows$source_path, fixed = TRUE)
+  rows$source_path <- sub(
+    paste0(project_root, "/"),
+    "",
+    rows$source_path,
+    fixed = TRUE
+  )
   write_table(dplyr::bind_rows(old, rows) |> dplyr::distinct(), old_path)
 }

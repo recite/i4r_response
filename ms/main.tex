@@ -24,12 +24,13 @@
 \definecolor{fgcolor}{HTML}{333333}
 \AtBeginDocument{\color{fgcolor}}
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
-\usepackage{xurl,setspace}
+\usepackage{xurl,setspace,titlesec}
 \setstretch{1.15}
 \setlength{\emergencystretch}{2em}
 \graphicspath{{../figs/}}
 \input{../tabs/macros.tex}
 \input{../tabs/expansion.tex}
+\input{../tabs/cocitation.tex}
 \title{Do citations respond to replication results?\thanks{Data and code: \url{https://github.com/recite/i4r_response}. The estimates are exploratory.}}
 \author{Gaurav Sood}
 \date{}
@@ -42,26 +43,91 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-\noindent Does a paper lose citations when an attempt to replicate its findings fails? Among \MainDifferenceN{} papers with a published replication, we compare changes in annual citations from the three years before the report to the three years after. Comparing failures with successes within the same indexed original publication year and report year leaves \DateN{} papers. The difference in changes is \DateContrast{} citations per paper per year (95\% interval \DateInterval{}). A separate comparison that subtracts the change among peers from the same journal and publication year gives \MainDifferenceEstimate{} (\MainDifferenceInterval{}). Both estimates allow meaningful penalties and gains. Updating the registry gives \ExpandedEstimate{} [\ExpandedLower{}, \ExpandedUpper{}] in the same comparison. Citation counts alone cannot tell us whether later authors relied on the challenged finding.
+\noindent Do citations grow more slowly after a failed replication than after a successful one? We compared citation growth across \ExpandedOverlap{} papers, holding fixed both the original publication year and the year of the replication report. Annual citations rose from the three years before the report to the three years after it, whether the findings replicated or not. After a failed replication, the increase was smaller by \GrowthGap{} citations per paper per year (95\% confidence interval for the difference, \ExpandedLower{} to \ExpandedUpper{}). That gap amounts to \GapPercent\% of the prior citation rate for papers whose findings failed to replicate. We also examined citations to all \FailedOriginals{} originals with a failed replication. Of the \CitingPapers{} papers that cited an original in the next three years, \BothPapers{} (\BothPercent\%) also cited the failed replication.
 \end{abstract}
 
 \section{Citation responses and scientific correction}
-Replication can change the evidential basis for a finding. If later researchers learn that a finding does not replicate, they may stop relying on it, qualify their use of it, or defend it against the challenge. Citation counts capture only part of that response. A citation can endorse a claim, criticize it, or use a method unrelated to the challenged finding. A replication report can also draw attention to a paper and increase citations while reducing confidence in its conclusion.
+A successful replication may persuade researchers to build on a finding and cite the original paper. A failed replication may sharply reduce citations if researchers abandon the finding. If later researchers learn that a finding does not replicate, they may stop relying on it, qualify their use of it, or defend it against the challenge. Citation counts capture only part of that response. A citation can endorse a claim, criticize it, or use a method unrelated to the challenged finding. A replication report can also draw attention to a paper and increase citations while reducing confidence in its conclusion.
 
-Earlier studies do not give a single answer about citation penalties. Nonreplicable papers in prominent replication projects received more citations than replicable papers, and the gap persisted after replication \citep{serra2021}. Analyses of psychology replications found little evidence of adjustment, or small and uncertain differences between successful and failed replications \citep{schafmeister2021,vonhippel2022}. Another analysis found declines after failed replications \citep{clark2023}. Citation-context studies also show why counts alone are insufficient: favorable use can persist alongside some increase in criticism \citep{hardwicke2021}. Continued citation and a citation penalty can coexist.
+Earlier work shows why the comparison matters. Papers whose results failed to replicate in prominent replication projects attracted more citations than those whose results replicated, even after the reports appeared \citep{serra2021}. A highly cited paper can lose ground and still lead in citations. Studies of psychology papers have found both declines after failure \citep{clark2023} and small or uncertain differences in citation growth between outcomes \citep{schafmeister2021,vonhippel2022}.
 
-Our question concerns a change in attention. A paper that attracts many citations before a failed replication can lose ground and still draw more citations than a paper whose result replicates. We therefore ask how each paper's citation count changed relative to its peers. We also ask whether those peers tracked the original before the report appeared. That second comparison matters even when the first shows little difference between failures and successes.
+A second question is whether later papers cite the replication itself. Joint citations were uncommon in psychology and management \citep{vonhippel2022,hensel2024}. Even a paper that cites both studies may defend the original finding \citep{hardwicke2021}. A recent preprint also finds little change in how confidently later authors restate findings after a failed replication \citep{guo2026}.
+
+We ask two questions. Does citation growth slow after a failed replication relative to a successful one? And when later papers cite the original, how often do they also cite the failed replication? We compare papers of the same age at replication and count each citing paper once, even when it discusses multiple originals from a single replication project.
 
 \section{Data and research design}
-The FORRT Library of Reproduction and Replication Attempts (FLoRA) links original papers to reports and records replication authors' descriptions of their outcomes \citep{flora2026}. We retain those source labels. A failed replication is not a finding that the original paper is false in every respect, and success criteria differ across reports. I4R records supply additional assessment histories and help exclude already assessed papers from the control pool. The binary outcome analysis here uses FLoRA replication labels. It does not estimate the response to I4R computational reproductions.
+The FORRT Library of Reproduction and Replication Attempts (FLoRA) links original papers to reports and records replication authors' descriptions of their outcomes \citep{flora2026}. A related conference abstract describes a comparison of FLoRA papers with matched controls \citep{weinerova2026}. Our main comparison uses papers with published replication outcomes on both sides. We retain the outcome labels recorded in FLoRA. A failed replication is not a finding that the original paper is false in every respect, and success criteria differ across reports. I4R records supply additional assessment histories and help exclude already assessed papers from the control pool. The binary outcome analysis here uses FLoRA replication labels. It does not estimate the response to I4R computational reproductions.
 
 We verify article identities, titles, types, journals, and publication dates with Crossref and OpenAlex metadata. For each original, we select the earliest recorded journal-report year before filtering on outcome. Conflicting outcomes in that year receive a mixed label. An unverified report that could precede or coincide with the selected report prevents confident assignment. This procedure avoids selecting a convenient later failure after an earlier success. Journal publication is observable, but a preprint, presentation, or other disclosure may have made the result public earlier.
 
-The roster contains \RosterOriginals{} originals. \EligibleOriginals{} pass the event and metadata screens for matching, including \EligibleSuccessful{} with successful and \EligibleFailed{} with failed replications. The primary five-year matching analysis contains \MainSuccessfulN{} successful and \MainFailedN{} failed originals, with report years from \FirstEventYear{} to \LastEventYear{}. A shorter window contains \ShortDifferenceN{} originals. The samples overlap and must not be added. We recovered complete histories for all \CompletedHistories{} requested papers. A complete history can include years with no citations. Missing histories never count as zero.
+Annual citations count OpenAlex article and review works citing a paper, by the citing work's publication year, through \CitationsThrough{} \citep{openalex2022}. Complete histories must reconcile with the retrieved total. We compare the mean of the three full years before the report with the mean of the three full years after it, excluding the report year. We require five full years between publication of the original and the report to examine earlier trends.
 
-Annual citations count OpenAlex article and review works citing a paper, by the citing work's publication year, through \CitationsThrough{} \citep{openalex2022}. Complete histories must reconcile with the retrieved total. We compare the mean of the three full years before the report with the mean of the three full years after it, excluding the report year. The shorter window uses two years before and one after. Both originals and controls must have been published before the first baseline year.
+\section{Citation growth after failed and successful replications}
+For each original, we subtract its annual citation average before the report from its average afterward. The difference between those changes for failed and successful replications is a difference in differences. It requires no unreplicated papers. A boost from success and a penalty from failure both make this difference more negative. Either could produce the entire gap. Any increase in attention common to both outcomes cancels out.
 
-Each comparison starts with a fixed seeded sample of up to twenty papers from the original's journal and indexed publication year. We screen out known assessed papers and assessment reports, nonresearch items, papers flagged as retracted, and unresolved metadata conflicts. After inspecting the matches, we extended the exclusions to cover missed items such as journal front matter and book reviews. We then repeated the matching across all samples. Current retraction status is a retrospective restriction. It does not establish that retained controls escaped every criticism. Matching within journal and year follows an established approach to citation responses \citep{furman2012,schafmeister2021}.
+Publication timing matters because citation rates change with the age of a paper and the calendar year. We therefore compare outcomes within report years and then within pairs of original and report years (Table~\ref{tab:expanded}). Only groups with both outcomes contribute. Regressing each paper's change on a failure indicator and a separate intercept per group weights each group by $n_F n_S/(n_F+n_S)$, where $n_F$ and $n_S$ count failures and successes. Large groups with both outcomes get more weight. We chose this comparison after examining the journal-matched results in Appendix~\ref{sec:peers}. We allow citation changes to be correlated across papers linked by a replication report. The main comparison has \ExpandedClusters{} such groups.
+
+\begin{table}[htbp]
+\centering
+\caption{Differences in annual citation growth after failed and successful replications.}
+\label{tab:expanded}
+\small
+\input{../tabs/expanded.tex}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize
+Gaps are failed minus successful, in annual citations per paper. The first pair of estimates compares years $-5,-4$ versus $-2,-1$. The second pair compares $-3$ through $-1$ versus $+1$ through $+3$. The third row holds both the indexed original publication year and the report year fixed. The last row removes the largest connected report bundle before comparing within pairs of years.
+\end{minipage}
+\end{table}
+
+The FLoRA data yield \ExpandedN{} eligible original papers. Of these, \ExpandedOverlap{} contribute to comparisons within the same pair of years. Annual citations rose from \FailedBefore{} to \FailedAfter{} for papers whose findings failed to replicate and from \PassedBefore{} to \PassedAfter{} for papers whose findings replicated. These averages use the same weights as the regression. The difference in growth was \ExpandedEstimate{} citations per paper per year. Omitting the largest replication project gives \ExpandedOmit{}. Before the reports appeared, the estimated growth gap ran in the opposite direction (Table~\ref{tab:expanded}).
+
+A few reports cover many papers. To check how their influence affects the interval, we use the CR2 adjustment to the clustered standard error and a Satterthwaite approximation for the degrees of freedom \citep{pustejovsky2018}. The adjusted standard error is \AdjustedSE{} and the 95\% interval runs from \AdjustedLower{} to \AdjustedUpper{} (\AdjustedDf{} degrees of freedom). Both calculations assume that errors in different report groups are independent. A common shock to a research topic could violate that assumption.
+
+Comparing papers in the very same report holds the publication occasion fixed. Among papers with one selected report, only \MixedReports{} reports cover both outcomes, contributing \MixedPapers{} papers. The within-report difference is \WithinReport{} across publication and \BeforeReport{} in the earlier period, using the same group weights as above. One report supplies \ReportShare\% of the weight. We treat these comparisons as descriptive.
+
+\section{How often do citing papers also cite the failed replication?}
+We can answer this question for all \FailedOriginals{} originals with a failed replication, including those without a comparable success. We used links between citing papers and indexed works in OpenAlex as of \RetrievalDate{}. References that OpenAlex could not link to a work are absent from this measure. In the three full calendar years after each report, \CitingPapers{} distinct articles and reviews cited at least one of \CitedOriginals{} originals. We count a citing paper once, even if it cites several originals. It qualifies as a joint citation if its references include the OpenAlex identifier of a failed replication report for at least one of those originals.
+
+Of these papers, \BothPapers{} (\BothPercent\%) cited both the original and the report. Highly cited originals contribute more papers to this calculation. If we instead calculate a percentage for each cited original and give each original equal weight, the mean is \OriginalMean\% and the median is \OriginalMedian\%.
+
+Some reports assess several originals. A citation to such a report might concern another finding. Counting only reports linked to a single original in FLoRA reduces the share to \StrictPercent\%. Counting later journal reports of failed replications of the same original published by the citing year raises it to \BroadPercent\%.
+
+How often would a different report appear in the same reference list? For each citation to an original, we substituted the reports of each other original with a failed replication in the same year, excluding originals that shared a report with the focal paper. We averaged over these substitutions within each citation. Across the \PlaceboPairs{} citations with an eligible substitute, \ActualRate\% cited the corresponding report and \PlaceboRate\% cited a substitute on average. This comparison counts each link between a citing paper and an original separately. When we also required the two originals to appear in the same journal, the corresponding rates were \JournalActual\% and \JournalPlacebo\% across \JournalPairs{} citations. Papers in the same journal can still address different topics.
+
+We checked a random sample of \AuditDraw{} citation links for which the citing paper had a DOI. Crossref listed the original's DOI for \VerifiedLinks{} links. Among these, OpenAlex identified \AuditJoint{} joint citations. Crossref confirmed \ReportDOI{} by report DOI and \ReportEither{} when we also accepted the full report title in a reference. We ignored punctuation and case and excluded short titles and titles contained in the original's title. Among the other \AuditOther{} links, Crossref identified \ExtraReports{} additional joint citations. OpenAlex draws some of its references from \href{https://blog.openalex.org/full-reference-lists-are-now-in-openalex/}{Crossref}. Both can miss the same references.
+
+\section{Interpreting the difference in citation growth}
+The average annual citation rate after failure rose slightly, from \FailedBefore{} to \FailedAfter{}. Across these papers, the three-year average therefore shows no collapse in citations. A penalty relative to what would have happened without a report remains possible. Citations might otherwise have risen faster.
+
+Both groups underwent replication. Selection into replication limits which papers the comparison describes. It biases the comparison if it also links the replication outcome to differences in underlying citation growth. To interpret the gap as the effect of failure among papers that failed, we need to assume that, had they replicated successfully, their citations would have grown at the same average rate as those of successful papers with the same publication and report years. For example, criticism that predates the report could predict both a failed replication and a decline in citations. The earlier growth gap in Table~\ref{tab:expanded} is too imprecise to rule out differences of the size we observe after publication. The intervals describe sampling uncertainty given the comparison we chose. They do not account for bias from different underlying trends or for our choice of comparison after examining the data.
+
+Few citing papers also cited the failed replication. A missing reference could reflect incomplete OpenAlex coverage, an author who knew of the replication but did not cite it, or an author unaware of the result. Even a joint citation does not establish that the author discussed the failure.
+
+A failed replication may challenge one estimate in a paper that reports several. A methodological criticism can likewise concern one analysis, while a retraction typically applies to the paper as a whole \citep{corcriticism2026,corretractions2026}. To assess scientific correction we need to know how later papers use the challenged finding. The relevant unit is a claim in a citing passage: does the passage rely on that finding as evidence, acknowledge the replication, qualify its use, or offer a defense? Existing citation-context research provides a precedent for that distinction \citep{hardwicke2021}. A further measurement step is a before-and-after sample of accessible citing texts, with claim-specific coding checked against human judgments. No completed context ratings are reported here. Even an unqualified citation cannot establish that its author knew of the replication or that every use of the original paper was unwarranted.
+
+\paragraph{Data and code.} The public repository contains the pinned source references, metadata, collected histories, analysis code, and generated exhibits. Run \texttt{make restore} and \texttt{make paper} with R and XeLaTeX to rebuild the note. \texttt{make check} verifies the analysis and compiles the manuscript. Data attribution and reuse terms are in \texttt{data/README.md}. Every reported estimate and sample count is generated from the analysis rather than copied into the manuscript.
+
+\clearpage
+\begingroup
+\small
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+
+\clearpage
+\appendix
+\titleformat{\section}{\normalfont\Large\bfseries}{Appendix~\thesection}{.6em}{}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\renewcommand{\thefigure}{\thesection\arabic{figure}}
+\renewcommand{\thetable}{\thesection\arabic{table}}
+\section{Citation growth relative to journal peers}\label{sec:peers}
+We also ask whether papers with similar citation histories in the same journal experienced similar changes. In economics, \citet{coupe2023} show that the choice of matching rule can change the estimated citation gap. This analysis uses an earlier FLoRA sample for which we collected journal peers. Relative to that sample, the full analysis adds \Entered{} originals and excludes \Exited{} following changes in coverage, assessment labels, and report dates. The two samples overlap.
+
+The earlier roster contains \RosterOriginals{} originals. \EligibleOriginals{} pass the event and metadata screens for matching, including \EligibleSuccessful{} with successful and \EligibleFailed{} with failed replications. The five-year matching analysis contains \MainSuccessfulN{} successful and \MainFailedN{} failed originals, with report years from \FirstEventYear{} to \LastEventYear{}. A shorter window contains \ShortDifferenceN{} originals. The samples overlap and must not be added. We recovered complete histories for all \CompletedHistories{} requested papers. A complete history can include years with no citations. Missing histories never count as zero.
+
+The shorter window uses two years before and one after. Both originals and controls must have been published before the first baseline year.
+
+Each peer comparison starts with a fixed seeded sample of up to twenty papers from the original's journal and indexed publication year. We screen out known assessed papers and assessment reports, nonresearch items, papers flagged as retracted, and unresolved metadata conflicts. After inspecting the matches, we extended the exclusions to cover missed items such as journal front matter and book reviews. We then repeated the matching across all samples. Current retraction status is a retrospective restriction. It does not establish that retained controls escaped every criticism. Matching within journal and year follows an established approach to citation responses \citep{furman2012,schafmeister2021}.
 
 We use five pre-report years to select up to five controls with the smallest average squared distance in baseline $\log(1+\text{citations})$, scaling each year's difference by the candidate pool's population standard deviation and omitting constant coordinates. Ties are resolved by paper identifier after rounding distances to ten decimal places. Post-report outcomes do not enter selection. A missing eligible candidate's baseline blocks matching. Missing follow-up for a selected control blocks the comparison rather than prompting replacement. There is no distance caliper, so the nearest available controls can still be poor matches.
 
@@ -75,30 +141,29 @@ We average $d_i$ with equal weight per original within each replication-outcome 
 
 For uncertainty, a weighted regression of change scores on original-by-outcome indicators and comparison fixed effects reproduces these group means. Each original has weight one and its controls jointly have weight one. We cluster by physical paper, because controls can be reused, and by connected report bundle, because a report can assess several originals. Intervals use a cluster correction, a correction for nonnested fixed effects, and a $t$ critical value based on the smaller cluster count minus one. They condition on the selected matches and source labels. Interpreting the averages as effects on assessed papers would additionally require parallel counterfactual trends, no anticipation, and no differential coincident shocks. Comparing the averages does not identify the causal effect of failure rather than success.
 
-\section{Comparing failures with successes}
-We can compare papers that received different replication results directly. For each original, we subtract its annual citation average before the report from its average afterward. The difference between those changes for failed and successful replications is a difference in differences. It requires no unreplicated papers. A common increase in attention following any replication would cancel out.
-
+\subsection{Direct comparison in the earlier sample}
 \begin{table}[htbp]
+
 \centering
 \caption{Differences in citation growth between failed and successful replications.}
 \label{tab:attempts}
 \small
 \input{../tabs/attempts.tex}
 \par\smallskip\begin{minipage}{\linewidth}\footnotesize
-Gaps are failed minus successful, in annual citations per paper. The first comparison uses years $-5,-4$ versus $-2,-1$. The second uses $-3$ through $-1$ versus $+1$ through $+3$. Intervals cluster by connected report bundle. The last row holds both the indexed original publication year and the report year fixed.
+Gaps are failed minus successful, in annual citations per paper. The first pair of estimates compares years $-5,-4$ versus $-2,-1$. The second pair compares $-3$ through $-1$ versus $+1$ through $+3$. Intervals cluster by connected report bundle. The last row holds both the indexed original publication year and the report year fixed.
 \end{minipage}
 \end{table}
 
-Publication timing matters because citation rates change with the age of a paper and the calendar year. We therefore compare outcomes within report years and then within pairs of original and report years (Table~\ref{tab:attempts}). Only groups with both outcomes contribute. Regressing each paper's change on a failure indicator and a separate intercept per group weights each group by $n_F n_S/(n_F+n_S)$, where $n_F$ and $n_S$ count failures and successes. Large groups with both outcomes get more weight. We added these comparisons after examining the matched results.
+Applying the same comparison to the earlier sample gives a difference of \DateContrast{} annual citations per paper (Table~\ref{tab:attempts}).
 
 Within the \DateCells{} pairs of years with both outcomes, citation growth was similar on average before the report. The interval on that earlier comparison is wide. A causal interpretation requires that the two groups would have continued to grow at the same rate on average under a common replication outcome. The earlier comparison cannot establish that assumption. For example, a result already drawing criticism might both fail a replication and lose citations for reasons that predate the report.
 
 Requiring the same journal as well leaves \JointN{} originals in \JointClusters{} connected report bundles. One report contributes \JointLargest{} of those originals. This narrower comparison would largely describe one replication project.
 
-\section{How much does the comparison group matter?}
+\subsection{Separate estimates for successful and failed replications}
 Across all \PairN{} links to comparison papers, the indexed journal, original publication year, and document type agree. Subtracting the change among these peers from each original's change adds a third difference. Its interpretation depends on whether the peers capture differences in underlying citation growth between the two outcome groups. A persistent level gap alone does not invalidate this comparison.
 
-Both outcome groups have positive point estimates of matched changes (Figure~\ref{fig:response}). The successful group changes by \MainSuccessfulEstimate{} citations per year (95\% interval \MainSuccessfulInterval{}). The failed group changes by \MainFailedEstimate{} (\MainFailedInterval{}). Their difference, \MainDifferenceEstimate{}, is uncertain. A shorter window, also using only two pre-report years for matching, gives a failed-minus-successful difference of \ShortDifferenceEstimate{} (\ShortDifferenceInterval{}). A rise in citations could reflect attention from critics as well as continued reliance on a finding.
+A boost from success and a penalty from failure would put the two estimates on opposite sides of zero if the peers captured citation growth without a report. Both groups gained citations relative to their peers (Figure~\ref{fig:response}). The successful group changes by \MainSuccessfulEstimate{} citations per year (95\% interval \MainSuccessfulInterval{}). The failed group changes by \MainFailedEstimate{} (\MainFailedInterval{}). The failed-minus-successful difference is \MainDifferenceEstimate{} (\MainDifferenceInterval{}). A shorter window, also using only two pre-report years for matching, gives a failed-minus-successful difference of \ShortDifferenceEstimate{} (\ShortDifferenceInterval{}). A rise in citations could reflect attention from critics as well as continued reliance on a finding.
 
 \begin{figure}[htbp]
 \centering
@@ -107,62 +172,29 @@ Both outcome groups have positive point estimates of matched changes (Figure~\re
 \label{fig:response}
 \end{figure}
 
-The originals are substantially more highly cited than their controls in the last three years before the report (Figure~\ref{fig:paths}). Successful originals average \SuccessfulPre{} annual citations against \SuccessfulControlPre{} for their controls. Failed originals average \FailedPre{} against \FailedControlPre{}. Controls' citations fall slightly after the report while originals' citations rise (Table~\ref{tab:diagnostics}). Level differences alone do not refute parallel trends, but they show that the sampled controls do not closely approximate these originals. In \OutsideSupport{} of \MainDifferenceN{} comparisons (\OutsidePercent\%), an original lies outside its entire candidate pool's citation range in at least one of the five matching years.
+The originals received substantially more citations than their peers in the last three years before the report (Figure~\ref{fig:paths}). Successful originals average \SuccessfulPre{} annual citations against \SuccessfulControlPre{} for their controls. Failed originals average \FailedPre{} against \FailedControlPre{}. Controls' citations fall slightly after the report while originals' citations rise (Table~\ref{tab:diagnostics}). Level differences alone do not refute parallel trends, but they show that the sampled controls do not closely approximate these originals. In \OutsideSupport{} of \MainDifferenceN{} comparisons (\OutsidePercent\%), an original lies outside its entire candidate pool's citation range in at least one of the five matching years.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{citation_paths.pdf}
-\caption{Observed citation paths in the primary five-year matching sample, by replication outcome. Each original has equal weight. Nearest gives equal weight to up to five matches per original. Synthetic uses the weighted pool described in Section~\ref{sec:synthetic}. Lines show descriptive means for the same \MainSuccessfulN{} successful and \MainFailedN{} failed originals across all plotted years, without inferential intervals. Both panels use common axes. The report year is omitted and lines break there. Both methods use all five pre-report years here. Table~\ref{tab:synthetic} checks predictions in years withheld from fitting.}
+\caption{Annual citations before and after the replication report. The left panel shows successful replications and the right panel shows failures. Each original has equal weight. Nearest gives equal weight to up to five matches per original. Synthetic uses the weighted pool described in Section~\ref{sec:synthetic}. Lines show descriptive means for the same \MainSuccessfulN{} successful and \MainFailedN{} failed originals across all plotted years, without inferential intervals. Both panels use common axes. The report year is omitted and lines break there. Both methods use all five pre-report years here. Table~\ref{tab:synthetic} checks predictions in years withheld from fitting.}
 \label{fig:paths}
 \end{figure}
 
 Giving more weight to papers that tracked each original most closely narrows the average gaps in citation levels (Figure~\ref{fig:paths}). It also increases the average absolute error in predicting changes in both groups (Table~\ref{tab:synthetic}). With these synthetic controls the difference after publication is \SyntheticContrast{} citations per year (95\% interval \SyntheticInterval{}). Both methods draw on the same pool, so agreement between them offers little protection against poor comparisons.
 
-A held-out comparison also favors originals before the matching window. Using the two preceding years, the mean original-minus-control annual change is \SuccessfulPlacebo{} for \SuccessfulPlaceboN{} successful originals and \FailedPlacebo{} for \FailedPlaceboN{} failed originals. These are descriptive diagnostics on older subsets, not formal tests of parallel trends. Their direction is consistent with preexisting differences in citation growth that could contribute to the positive post-report contrasts.
+Even before the five years used to choose peers, citations grew faster for the originals. Over the two preceding years, the mean original-minus-control annual change is \SuccessfulPlacebo{} for \SuccessfulPlaceboN{} successful originals and \FailedPlacebo{} for \FailedPlaceboN{} failed originals. These are descriptive diagnostics on older subsets, not formal tests of parallel trends. Their direction is consistent with preexisting differences in citation growth that could contribute to the positive post-report contrasts.
 
 
+\clearpage
+\section{Sensitivity to report dates and control selection}
 For \EarlierIndex{} originals, OpenAlex dates at least one selected replication report earlier than the publisher year we used. Another \UnknownIndex{} lack an indexed report date. Among the \AgreeIndex{} originals for which all selected report years agree, the failed-minus-successful contrast is $\AgreeEstimate$ citations per year (95\% interval $\AgreeInterval$). Restricting the sample changes which papers contribute. Two papers with earlier indexed reports account for \PairShare\% of the failed group's net matched change. Removing just the two largest positive changes among those failures moves the contrast to \WithoutPair{}. We chose these papers after inspecting the data. Their influence helps explain why the estimate shifts when we restrict the dates, but it cannot establish which date readers first saw.
 
-Report concentration and control reuse also matter. The main sample has \ReportClusters{} connected report bundles, with \LargestReport{} originals in the largest bundle, and \DistinctControls{} distinct controls, one used in as many as \MaximumReuse{} comparisons. Clustering addresses dependence in estimated uncertainty but cannot repair weak comparisons. The interval for the difference spans zero under each sample restriction (Table~\ref{tab:sensitivity}). Each restriction changes the population being described.
+Report concentration and control reuse also matter. The matched sample has \ReportClusters{} connected report bundles, with \LargestReport{} originals in the largest bundle, and \DistinctControls{} distinct controls, one used in as many as \MaximumReuse{} comparisons. Clustering addresses dependence in estimated uncertainty but cannot repair weak comparisons. The interval for the difference spans zero under each sample restriction (Table~\ref{tab:sensitivity}). Each restriction changes the population being described.
 
-\section{More replication attempts}
-We repeated the direct comparison using the December 22, 2026 FLoRA snapshot. We kept the citation cutoff, publication-age requirement, and follow-up window fixed. The updated sample contains \ExpandedN{} originals. Among the \Entered{} entrants, \NewDOI{} have DOIs absent from the earlier replication roster. The others were already listed but now qualify under the screens. We use the original papers alone for the update. In the earlier sample, every original passing the timing and eligibility screens had a completed match, so requiring a match removed no additional papers. Another \Exited{} papers drop out. A revised assessment label or an earlier report can change eligibility. This exercise updates a substantially overlapping sample.
-
-\begin{table}[htbp]
-\centering
-\caption{Citation growth in the updated registry.}
-\label{tab:expanded}
-\small
-\input{../tabs/expanded.tex}
-\par\smallskip\begin{minipage}{\linewidth}\footnotesize
-The windows, comparison groups, and 95\% intervals follow Table~\ref{tab:attempts}. The last row removes the largest connected report bundle before comparing within pairs of years.
-\end{minipage}
-\end{table}
-
-Of these papers, \ExpandedOverlap{} contribute to the comparison within pairs of years. The estimated difference is \ExpandedEstimate{} annual citations per paper, and \ExpandedOmit{} after removing the largest report bundle. The earlier growth gap has the opposite sign (Table~\ref{tab:expanded}). Its interval includes zero and sizable differences in either direction.
-
-Comparing papers in the very same report holds the publication occasion fixed. Among papers with one selected report, only \MixedReports{} reports cover both outcomes, contributing \MixedPapers{} papers. The within-report difference is \WithinReport{} across publication and \BeforeReport{} in the earlier period, using the same group weights as above. One report supplies \ReportShare\% of the weight. We treat these comparisons as descriptive.
-
-\section{What the comparison establishes}
-In the original sample, the direct and peer-adjusted intervals both include a decline and a gain of two annual citations per paper. The updated comparison within pairs of years allows a decline of that size but puts the upper bound at \ExpandedUpper{}. Even a narrower interval would leave a separate problem. If the originals were already gaining on their controls, some of the subsequent increase could have occurred without a report. Selection into replication limits generalization. Within the selected group, the threat is more specific. A factor that predicts both failure and a change in attention could produce the observed difference even if readers never learned the result.
-
-A stronger claim about scientific correction requires observing how later papers use the challenged finding. The relevant unit is a claim in a citing passage: does the passage rely on that finding as evidence, acknowledge the replication, qualify its use, or offer a defense? Existing citation-context research provides a precedent for that distinction \citep{hardwicke2021}. A further measurement step is a before-and-after sample of accessible citing texts, with claim-specific coding checked against human judgments. No completed context ratings are reported here. Even an unqualified citation cannot establish that its author knew of the replication or that every use of the original paper was unwarranted.
-
-\paragraph{Data and code.} The public repository contains the pinned source references, metadata, collected histories, analysis code, and generated exhibits. Run \texttt{make restore} and \texttt{make paper} with R and XeLaTeX to rebuild the note. \texttt{make check} verifies the analysis and compiles the manuscript. Data attribution and reuse terms are in \texttt{data/README.md}. Every reported estimate and sample count is generated from the analysis rather than copied into the manuscript.
-
-\clearpage
-\begingroup
-\small
-\bibliographystyle{plainnat}
-\bibliography{references}
-\endgroup
-
-\clearpage
-\appendix
-\section{Diagnostics and sensitivity}
 \begin{table}[H]
 \centering
-\caption{Citation levels and comparison quality in the primary five-year matching sample.}
+\caption{Citation levels and comparison quality in the five-year matching sample.}
 \label{tab:diagnostics}
 \small
 \input{../tabs/diagnostics.tex}

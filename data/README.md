@@ -45,20 +45,23 @@ credentials and private working caches are not distributed.
 identities, disclosure records and previously collected histories. These are
 research inputs, not separate three-paper or synthetic-control results.
 
-Run `make analysis` from the repository root. The R objects in `data/derived/`
-are local build products. Use `readRDS()` to inspect them. Only generated LaTeX
-tables and manuscript numbers belong in `tabs/`.
+Run `make analysis` from the repository root, then load
+`analysis <- readRDS("build/analysis.rds")` in R. This file is disposable.
+Keep the two snapshots in `data/expansion/` because they record the references
+available from OpenAlex and Crossref at collection time.
 
-| Object | Contents |
+| Component of `analysis` | Contents |
 |---|---|
-| `prepared_data.rds` | Inputs and the registry of original papers and report links |
-| `matched_data.rds` | Eligibility, matches, cases, changes and annual paths |
-| `results.rds` | Estimates, descriptive summaries and dependence diagnostics |
-| `design.rds` | Coverage and validation across matching histories |
-| `timing.rds` | Report date checks, agreement sample, influential papers and sensitivity |
-| `attempts.rds` | Changes for replicated papers, overlap by publication and report year, and direct contrasts |
-| `synthetic.rds` | Donor weights, annual paths, validation errors and synthetic estimates |
-| `pilot.rds` | Held-out predictions for the original and expanded pools |
+| `growth` | Registry, study papers, estimates and changes in eligibility |
+| `cocitation` | Citing papers, counts and the Crossref check |
+| `followup` | Citation gaps and co-citation counts by follow-up period |
+| `peer_matches` | Eligibility, matches, cases, changes and annual paths |
+| `peers$results` | Estimates, descriptive summaries and dependence diagnostics |
+| `peers$design` | Coverage and validation across matching histories |
+| `peers$timing` | Report date checks, agreement sample, influential papers and sensitivity |
+| `peer_comparison` | Changes for replicated papers, overlap by publication and report year, and direct contrasts |
+| `peers$synthetic` | Donor weights, annual paths, validation errors and synthetic estimates |
+| `peers$pilot` | Held-out predictions for the original and expanded pools |
 
 `five_year` matches on five pre-report years and measures change over the last
 three pre-report and first three post-report years. `three_year` uses three complete calendar years before and three after the report;
@@ -89,21 +92,21 @@ The December request accounting is in `raw/replications/refresh_cost.json`.
 Do not add overlapping account-level measurements to the request counts.
 
 The main analysis needs only the saved CSV files. The online steps are separate.
-`scripts/11_refresh_controls.R` caches missing responses in batches and
-`scripts/12_import_histories.R` verifies and incorporates them offline.
+`collection/02_refresh_controls.R` caches missing responses in batches and
+`collection/03_import_histories.R` verifies and incorporates them offline.
 The collector defaults to zero prepaid credit. Run only one collector at a time.
 
-The timing check in `timing.rds` (component `review`) compares each selected report's
+The timing check in `analysis$peers$timing$review` compares each selected report's
 publisher year with OpenAlex. The `agreement` component keeps originals only
 when all selected links agree. Agreement does not rule out a public preprint.
 
-For the comparison-pool pilot, `scripts/13_expand_pilot.R` selects the first 12
+For the comparison-pool pilot, `collection/04_expand_pilot.R` selects the first 12
 qualifying journal-year groups by the stored hash of their query, restricting
-the November counts to 41–80 papers. `scripts/14_pilot_candidates.R` applies the
+the November counts to 41–80 papers. `collection/05_pilot_candidates.R` applies the
 same screening rules as the main analysis. The original sample is retained
 when the index changes. `pilot/extra.csv` holds the additional candidates and
 `pilot/receipts.csv` records their citation queries. Run
-`make analysis` offline to regenerate `data/derived/pilot.rds`.
+`make analysis` offline to regenerate `analysis$peers$pilot`.
 It fits using years −5 through −3 and evaluates levels and changes in years
 −2 and −1. Each comparison uses the same original under both designs.
 
@@ -119,14 +122,48 @@ external matches. The earlier journal-peer results retain their original roster.
 `make analysis` uses the supplied metadata and histories. The updated analysis
 reuses a history only when paper and OpenAlex identifiers agree. The additional
 annual counts and receipts cover the other 212 originals. For source refreshes,
-`scripts/17_expand_sources.R --fetch` uses gh and the pinned checksum, and
-`scripts/18_expand_histories.R --fetch` caches additional histories. These
+`collection/07_expand_sources.R --fetch` uses gh and the pinned checksum, and
+`collection/08_expand_histories.R --fetch` caches additional histories. These
 optional steps share the spending ledger in `expansion/cost.json`. Reservations
 are conservative upper bounds. Metadata and citation counts can change on a
 later retrieval.
 
-In `data/derived/expanded.rds`, inspect `entered`, `exited`, and `registry` for
+In `analysis$growth`, inspect `entered`, `exited`, and `registry` for
 sample changes, `estimates` for the two-period comparisons, and `reports` for
 each report contributing both outcomes. The report comparison excludes papers
 with multiple selected reports. The same original never contributes twice to
 one estimate.
+
+## Co-citations
+
+The OpenAlex Works API extract in `expansion/citing.rds` covers citing articles
+and reviews from the year after each report through year five or 2025, whichever
+comes first. The API did not supply a database release identifier. The archived
+extract fixes the version used here. Dates are local collection dates in Los
+Angeles. The first three years are available for every original. This pull is
+separate from the annual histories used for citation growth.
+
+Each row of `pairs` records an original and a citing OpenAlex work. The
+`report_refs` list contains the subset of that work's indexed references that
+match replication reports in the registry. The row's `reports` list restricts
+those references to the selected reports for this original. The top-level
+`reports` list records all selected IDs, including originals with no citations.
+Blank IDs indicate missing coverage. Author IDs reflect the authorships in the
+Works response. Raw author names and affiliations are omitted.
+
+Run `make analysis` to generate `analysis$cocitation` and
+`tabs/cocitation.tex`. The headline deduplicates citing works. For the placebo,
+each original–citing work pair gets equal weight. Within a pair, each eligible
+alternative original gets equal weight, including when several share a report.
+The more restrictive placebo also requires the original journals to match.
+
+`collection/11_crossref_check.R --fetch` retrieves Crossref reference DOIs for
+a seeded random sample of 2,000 links with citing DOIs. The file
+`expansion/crossref_check.rds` retains the DOI lists, retrieval timestamps and
+response hashes. We also retain normalized report titles matched in a reference.
+We require the full title as a sequence of words after removing punctuation
+and case, with at least 40 characters. We exclude report titles contained in
+the original title. This rule was refined after inspecting ambiguous matches.
+A missing record or an absent original DOI cannot verify the
+citation. OpenAlex and Crossref can share publisher metadata, so agreement
+between them does not establish complete coverage.

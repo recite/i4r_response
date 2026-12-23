@@ -12,5 +12,12 @@ theme_paper <- function() {
 }
 
 save_figure <- function(name, plot, height = 2.6) {
-  ggplot2::ggsave(file.path(figure_dir, name), plot, width = 6.5, height = height, dpi = 180, bg = "white")
+  ggplot2::ggsave(
+    file.path(figure_dir, name),
+    plot,
+    width = 6.5,
+    height = height,
+    dpi = 180,
+    bg = "white"
+  )
 }

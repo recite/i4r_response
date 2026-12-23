@@ -1,20 +1,18 @@
 # Citation responses to replication assessments
 
-Do citations change after a study is replicated, and does the response differ
-between successful and failed replications? We compare papers with different replication
-outcomes directly. We also compare each with papers from the same journal and
-publication year, matching on prior citations.
+Do citations grow more slowly after failed replications than after successful
+ones? When later papers cite the original, how often do they cite the failed
+replication too?
 
-[Research note (PDF)](ms/main.pdf) · [Results](docs/results.md) · [Research design](docs/study_design.md) · [Data](data/README.md)
+[Research note (PDF)](ms/main.pdf) · [Results](docs/results.md) · [Analysis map and research design](docs/study_design.md) · [Data](data/README.md)
 
 <!-- results:start -->
 
-In the December registry, 463 of 658 replicated papers contribute to the comparison within the same indexed publication and report years. The failed-minus-successful difference in annual citation changes is **-0.84** (95% interval [-2.75, 1.07]). This sample overlaps the original registry.
+Among **463 papers** grouped by original publication year and replication report year, annual citations rose after both failed and successful replications. The difference in growth was **-0.84 citations per paper per year** (failed minus successful, 95% interval [-2.75, 1.07]). We compare the three full years before each report with the three full years after it. Of 21,772 papers that cited an original in the three years after a failed replication, **1,344 (6.2%)** also cited the report.
 
-Across **565 originals**, the matched change after failed replications was **-0.35 citations per paper per year** relative to successful replications (95% interval [-2.82, 2.13]). Citation trends already differed before publication.
 <!-- results:end -->
 
-![Citation responses and uncertainty](figs/replication_estimates.png)
+The [literature review](docs/literature.md) compares the study with recent work on replication and scientific correction.
 
 ## Reproduce
 
@@ -35,49 +33,72 @@ cache. `make check` also runs R lint and focused checks of numerical results,
 chronology, data integrity and spending limits, then compiles the research note. `make ci-docker` runs the same
 checks in the standard `rocker/r-ver:4.6.0` image.
 
-## Files and pipeline
+## Co-citation and follow-up
 
-| Path | Purpose |
+`make analysis` also builds
+`build/followup.html` and `build/analysis.rds` offline. The citation
+gaps use the original annual histories. Co-citation uses a separate OpenAlex
+snapshot collected December 22, 2026. Each row in `data/expansion/citing.rds`
+under `pairs` links an original to a citing article or review in the first
+five full years through 2025, with matching report IDs and available author
+IDs. The `reports` list maps originals to selected reports. A missing report ID
+excludes the original from co-citation rates. Papers can appear in both
+outcome groups. Co-citation alone cannot tell us how a finding was used.
+
+To recollect, run `Rscript collection/09_collect_citing.R --all` with OpenAlex
+credentials, then `Rscript collection/10_extract_citing.R`. The collector reuses
+pages in `private-data/citing/` and limits requests to $0.50 per cache.
+Recollection can change the snapshot as the index changes.
+
+## Where to start
+
+The [offline driver](scripts/99_run_all.R) runs these stages in order.
+Each stage uses the functions loaded by the driver. Start with steps 2 and 3
+to see exactly how the two main results are calculated.
+
+| Stage | Question or output |
 |---|---|
-| `data/raw/replications/` | FLoRA records, verified metadata, comparison pools and collected citation histories |
-| `data/raw/i4r/` | I4R assessment records, evidence links and collected histories |
-| `data/derived/` | Rebuildable intermediate R objects; ignored by Git |
-| `R/` | Reusable functions for preparation, collection, matching, estimation and reporting |
-| `R/config.R` | Paths, observation windows and sampling settings |
-| `scripts/01_prepare_data.R` | Validate inputs and establish first recorded report events |
-| `scripts/02_match.R` | Select controls using pre-report citations and construct contrasts |
-| `scripts/03_estimate.R` | Compare failed and successful attempts directly and with journal peers |
-| `scripts/04_timing.R`, `scripts/05_pilot.R` | Check report dates and compare candidate pools |
-| `scripts/06_synthetic.R` | Fit synthetic controls and check predictions in two unused years |
-| `scripts/07_figures.R` | Render the plots using `R/theme.R` |
-| `scripts/08_tables.R` | Write manuscript numbers and tables with knitr and kableExtra |
-| `scripts/09_expanded_attempts.R` | Rebuild the December registry comparison and within-report analysis |
-| `scripts/99_run_all.R` | Run the analysis stages in order |
-| `tabs/` | Generated LaTeX tables and manuscript numbers |
-| `tests/testthat/` | Numerical and data-integrity checks |
+| [01 Prepare data](scripts/01_prepare_data.R) | Which originals qualify? Which histories can we reuse? |
+| [02 Citation growth](scripts/02_citation_growth.R) | How much did citation growth differ over three and five years? |
+| [03 Co-citation](scripts/03_cocitation.R) | How often did the citing paper reference the matching replication? Check against substitute reports and Crossref. |
+| [04 Journal peers](scripts/04_peer_checks.R) | How well do peer papers predict growth? Test dates, larger pools, and synthetic controls for the appendix. |
+| [05 Figures](scripts/05_figures.R) | Draw the diagnostic figures with the shared theme. |
+| [06 Tables](scripts/06_tables.R) | Generate tables and manuscript values from the saved results. |
+| [07 Summary](scripts/07_summary.R) | Update this page, the results summary, and the HTML tables. |
 
-After `make analysis`, inspect the estimates and matches in R.
+The [analysis functions](R/) include the event rules, estimators, matching
+methods, reference checks, and display helpers. [Collection](collection/)
+contains optional downloads and imports. The [I4R reading sample](context/01_sample.R)
+is a separate study and never runs during the paper build.
+
+The driver passes each stage’s results to the next in memory. It writes one
+local file before building figures and tables so you can inspect the results
+even if rendering fails. Run `make analysis` once before using the optional
+collection scripts that draw samples from these results.
 
 ```r
-readRDS("data/derived/attempts.rds")$estimates
-readRDS("data/derived/expanded.rds")$estimates
-readRDS("data/derived/results.rds")$estimates
-head(readRDS("data/derived/matched_data.rds")$matches)
+analysis <- readRDS("build/analysis.rds")
+analysis$growth$estimates
+analysis$cocitation$counts
+analysis$followup$main
+analysis$peer_comparison$estimates
+analysis$peers$results$estimates
+head(analysis$peer_matches$matches)
 ```
 
 ## Extend collection
 
 ```sh
-Rscript scripts/10_acquire.R metadata --fetch
-Rscript scripts/10_acquire.R pools --fetch
-Rscript scripts/10_acquire.R histories --fetch
+Rscript collection/01_acquire.R metadata --fetch
+Rscript collection/01_acquire.R pools --fetch
+Rscript collection/01_acquire.R histories --fetch
 ```
 
 Set `OPENALEX_API_KEY` or store the key in `~/.config/openalex/api_key`.
-All OpenAlex collection stages default to zero prepaid spending. An explicitly
+The original journal-peer collector defaults to zero prepaid spending. An explicitly
 authorized `--max-paid-usd=3` sets a cumulative cap; interrupted requests retain
 reservations against it. Complete histories are reused. API credentials and
-working caches stay local. `Rscript scripts/10_acquire.R sources --fetch` downloads
+working caches stay local. `Rscript collection/01_acquire.R sources --fetch` downloads
 the pinned source CSVs using `gh` and checks their hashes.
 
 The outcome is attention, not agreement. A later [citation-context study](docs/citation_context.md)

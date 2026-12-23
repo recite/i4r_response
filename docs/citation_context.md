@@ -66,7 +66,7 @@ sampling record and inclusion probabilities.
 ## Sampling check, December 2026
 
 The existing draw covers the first full calendar year after each proposed
-public-by date. Run `Rscript scripts/15_context_sample.R` with the supplied claim
+public-by date. Run `Rscript context/01_sample.R` with the supplied claim
 packets and works inventory to add a sample from the preceding calendar year.
 The script preserves the 49 existing selections and samples up to five papers
 per assessment from the earlier year, ordered by OpenAlex ID before the seeded

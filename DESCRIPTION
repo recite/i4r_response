@@ -7,12 +7,15 @@ Description: Source records, citation histories, matched comparisons, and
     outcome-specific estimates around replication assessments.
 License: MIT + file LICENSE
 Encoding: UTF-8
+Depends: R (>= 4.4.0)
 Imports:
+    clubSandwich,
     digest,
     dplyr,
     fixest,
     ggplot2,
     httr2,
+    igraph,
     jsonlite,
     kableExtra,
     knitr,

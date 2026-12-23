@@ -7,10 +7,10 @@ analysis:
 	Rscript scripts/99_run_all.R
 
 format:
-	Rscript -e 'styler::style_dir("R"); styler::style_dir("scripts"); styler::style_dir("tests")'
+	Rscript -e 'styler::style_dir("R"); styler::style_dir("scripts"); styler::style_dir("tests"); styler::style_dir("collection"); styler::style_dir("context")'
 
 lint:
-	Rscript -e 'l <- unlist(lapply(c("R", "scripts", "tests"), lintr::lint_dir), recursive = FALSE); print(l); quit(status = as.integer(length(l) > 0))'
+	Rscript -e 'l <- unlist(lapply(c("R", "scripts", "tests", "collection", "context"), lintr::lint_dir), recursive = FALSE); print(l); quit(status = as.integer(length(l) > 0))'
 
 test: analysis
 	Rscript -e 'testthat::test_dir("tests/testthat", stop_on_failure = TRUE)'
@@ -31,4 +31,4 @@ ci-docker:
 		rocker/r-ver:4.6.0 bash -c "apt-get update && apt-get install -y --no-install-recommends texlive-xetex texlive-latex-extra texlive-fonts-recommended tex-gyre fonts-texgyre fonts-texgyre-math libharfbuzz-dev libfribidi-dev libfontconfig1-dev latexmk && make restore check"
 
 clean:
-	Rscript --vanilla -e 'unlink("data/derived", recursive = TRUE)'
+	Rscript --vanilla -e 'unlink(c("build/analysis.rds", "build/followup.html"))'

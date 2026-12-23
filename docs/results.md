@@ -1,6 +1,6 @@
 # Citation responses to replication assessments
 
-In the December registry, 463 of 658 replicated papers contribute to the comparison within the same indexed publication and report years. The failed-minus-successful difference in annual citation changes is **-0.84** (95% interval [-2.75, 1.07]). This sample overlaps the original registry.
+Among **463 papers** grouped by original publication year and replication report year, annual citations rose after both failed and successful replications. The difference in growth was **-0.84 citations per paper per year** (failed minus successful, 95% interval [-2.75, 1.07]). We compare the three full years before each report with the three full years after it. Of 21,772 papers that cited an original in the three years after a failed replication, **1,344 (6.2%)** also cited the report.
 
 Five-year pre-report matching yields **565 originals**. The failed-minus-successful contrast is **-0.35 citations per paper per year**, with a 95% interval of **[-2.82, 2.13]**.
 
@@ -24,4 +24,4 @@ We recovered complete citation histories for 15,721 papers. Of the 565 originals
 
 The event is the first recorded journal publication of a replication report, not verified first public disclosure. Source success criteria vary. Citation counts measure attention, not agreement. The difference between the two estimates is not the causal effect of failing rather than succeeding.
 
-Intervals use two-way paper/report clustering, conditional on matches and classifications. See [the design](study_design.md), [source data](../data/README.md), and [estimates and diagnostics](../tabs/).
+The direct comparison clusters by report group. Matched intervals cluster by paper and report group. See [the design](study_design.md), [source data](../data/README.md), and [estimates and diagnostics](../tabs/).

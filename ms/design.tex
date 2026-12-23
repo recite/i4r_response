@@ -1,14 +1,14 @@
-\section{Choice of pre-period and controls}
+\section{Pre-report citation growth and the choice of peers}
 \label{sec:design}
-The target is the average effect of a replication report on citations to the papers assessed, separately by its source-coded outcome. For report cohort $g$, outcome label $s$, and event time $k$, the target is
+The journal-peer analysis targets the average effect of a replication report on citations to the papers assessed, separately by its source-coded outcome. For report cohort $g$, outcome label $s$, and event time $k$, the target is
 \[
  \operatorname{ATT}_{s}(g,k)
  = E\!\left[Y_{i,g+k}(g)-Y_{i,g+k}(\infty)
        \mid G_i=g,\ S_i=s,\ i\in\mathcal{S}\right].
 \]
-Here $\mathcal{S}$ is the set of completed comparisons under the stated matching specification. Extending the three-year response to younger or more recent papers would require additional follow-up or assumptions about the missing years. The reported three-year response averages $k=1,2,3$, then averages over originals with equal weight. $Y(g)$ is the citation path with a report at $g$ and $Y(\infty)$ the path without that report. Cohort aggregation should weight original papers equally. The difference between outcome-specific ATTs describes different groups of papers; it is not the effect of assigning a failed rather than successful outcome. The implemented matched contrasts estimate these targets only under the identifying assumptions in the main text.
+Here $\mathcal{S}$ is the set of completed comparisons under the stated matching specification. Extending the three-year response to younger or more recent papers would require additional follow-up or assumptions about the missing years. The reported three-year response averages $k=1,2,3$, then averages over originals with equal weight. $Y(g)$ is the citation path with a report at $g$ and $Y(\infty)$ the path without that report. Cohort aggregation should weight original papers equally. The difference between outcome-specific ATTs describes different groups of papers; it is not the effect of assigning a failed rather than successful outcome. The implemented matched contrasts estimate these targets only if peers would have followed the same average citation trend as the originals absent a report, and neither group responded in advance.
 
-\subsection{Matching history and follow-up}
+\subsection{How baseline length changes the sample}
 We retain citation histories from indexed publication through \CitationsThrough{}. The primary specification uses five complete pre-report years to choose controls, while measuring change between the last three pre-report years and the first three post-report years. The outcome contrast stays fixed when the matching history changes. Three-year matching is a sensitivity; eight- and ten-year matching examine older originals.
 
 Table~\ref{tab:history} separates availability from age. Longer baselines exclude papers assessed soon after publication even if collection is complete. Five years retains \FiveHistoryN{} comparisons; eight and ten retain \EightHistoryN{} and \TenHistoryN{}. We selected five years using the earlier partial collection, before inspecting the longer-history estimates. The table gives updated counts. The original three-year estimates had already been examined. This is an exploratory design revision, not a preregistration.
@@ -33,7 +33,8 @@ The available-sample comparison mixes changes in matching and paper composition.
 \label{fig:history}
 \end{figure}
 
-Pre-fit can look good because it was optimized. We therefore select controls using the earlier years of each five-, eight-, or ten-year history and reserve the final two pre-report years for validation. The five-year check fits on years minus five through minus three and evaluates years minus two and minus one. No post-report citation count enters selection. Table~\ref{tab:validation} reports the held-out level gap and difference in changes. Unlike the older pre-window diagnostic in Table~\ref{tab:diagnostics}, this exercise trains new matches and evaluates later pre-period observations. Both condition on the completed-comparison sample. Neither is independent confirmation or proof of parallel trends; early disclosure could contaminate the final pre-report years. We do not select papers by whether a pre-trend test rejects.
+\subsection{Differences in growth before the report}
+The key question for the difference in differences is whether peers systematically underpredict citation growth more for one outcome than the other. Errors of the same size and direction in both groups cancel when we subtract their estimates. We select controls using the earlier years of each five-, eight-, or ten-year history and reserve the final two pre-report years for validation. The five-year check fits on years minus five through minus three and evaluates years minus two and minus one. No post-report citation count enters selection. Table~\ref{tab:validation} reports the held-out level gap and difference in changes. Unlike the older pre-window diagnostic in Table~\ref{tab:diagnostics}, this exercise trains new matches and evaluates later pre-period observations. Both condition on the completed-comparison sample. Neither is independent confirmation or proof of parallel trends; early disclosure could contaminate the final pre-report years. We do not select papers by whether a pre-trend test rejects.
 
 \begin{table}[H]
 \centering
@@ -46,7 +47,9 @@ Controls are reselected without the last two pre-report years. The level gap is 
 \end{minipage}
 \end{table}
 
-\subsection{Can weighted comparisons track the original?}
+With five years of history, the originals that later failed gained more citations than their peers in the two years we held out. For those that later replicated, the growth gap was close to zero (Table~\ref{tab:validation}). If this difference persisted, it would push the failed-minus-successful estimate upward and could conceal a penalty. The direction reverses with ten years of history, when fewer papers qualify. These one-year gaps cannot tell us how much bias remains in the three-year comparison.
+
+\subsection{Prediction errors with synthetic controls}
 \label{sec:synthetic}
 A synthetic control combines papers from the eligible pool using nonnegative weights that sum to one \citep{abadie2021}. Each year therefore lies between the least and most cited candidates. No such combination can match an original that exceeds that range. We added this check after seeing the main results.
 
@@ -63,10 +66,10 @@ Each gap subtracts the comparison from the original. Level averages the two year
 \end{minipage}
 \end{table}
 
-\subsection{Does expanding the pool help?}
+\subsection{Pre-report prediction errors with more candidate peers}
 The preferred pool is the full set of research papers of the same indexed publication year, journal, and article type as each original. This holds publication age and venue approximately fixed and subjects controls to the same calendar years. Publisher dates establish that papers existed before the baseline. The present random sample of twenty candidates is a computational shortcut, not the definition of an appropriate counterfactual. Adding history cannot recover a close match omitted from the pool.
 
 
-We tested larger pools on \PilotN{} originals. We took the first twelve eligible journal-year groups in query-hash order among those with 41 to 80 indexed papers. We retained the original candidates and screened additional papers from each group. We selected controls using years $-5$ to $-3$ and evaluated them in years $-2$ and $-1$. Expanding the pool reduced the mean absolute gap in annual citation levels from \PilotLevelOld{} to \PilotLevelNew{} and the mean absolute gap in one-year changes from \PilotChangeOld{} to \PilotChangeNew{}. The change gap narrowed for only \PilotWins{} of \PilotN{} originals. This small pilot gives little reason to assume that closer levels will consistently predict closer trends.
+We tested larger pools on \PilotN{} originals. We took the first twelve eligible journal-year groups in query-hash order among those with 41 to 80 indexed papers. We retained the original candidates and screened additional papers from each group. We selected controls using years $-5$ to $-3$ and evaluated them in years $-2$ and $-1$. Expanding the pool reduced the mean absolute gap in annual citation levels from \PilotLevelOld{} to \PilotLevelNew{} and the mean absolute gap in one-year changes from \PilotChangeOld{} to \PilotChangeNew{}. The change gap narrowed for only \PilotWins{} of \PilotN{} originals. A lower average absolute error can coexist with greater bias if errors become more concentrated in one outcome group. This pilot measures prediction accuracy. It cannot tell us whether the estimate is unbiased or how often a 95\% interval would contain the true effect in repeated samples.
 
 We excluded papers that had themselves been assessed and papers marked as retracted at collection. Those events could have occurred after the focal report. Using current status can therefore select comparisons on later events. This limitation applies even when the publication years agree.
