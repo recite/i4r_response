@@ -26,3 +26,15 @@ testthat::test_that("failed final accounting retains the reserved amount", {
   testthat::expect_error(settle_budget(budget), "account unavailable")
   testthat::expect_equal(jsonlite::read_json(path)$pending_paid_reservation, 0.0004)
 })
+
+testthat::test_that("stale account snapshots cannot restore spent allowances", {
+  path <- tempfile(fileext = ".json")
+  on.exit(unlink(path), add = TRUE)
+  account <- function() list(prepaid_remaining_usd = 1, daily_remaining_usd = 0.0001, daily_used_usd = 0)
+  budget <- start_budget(path, 0.0001, account)
+  reserve_request(budget, 0.0002)
+  settle_budget(budget)
+  testthat::expect_equal(budget$free, 0)
+  testthat::expect_equal(budget$unreconciled, 0.0001)
+  testthat::expect_error(reserve_request(budget, 0.0001), "budget_stop")
+})

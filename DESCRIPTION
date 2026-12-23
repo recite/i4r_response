@@ -1,7 +1,7 @@
 Package: i4rresponse
 Type: Project
 Title: Citation Responses to Replication Assessments
-Version: 0.2.0
+Version: 0.3.0
 Authors@R: person("Gaurav", "Sood", role = c("aut", "cre"), email = "gsood07@gmail.com")
 Description: Source records, citation histories, matched comparisons, and
     outcome-specific estimates around replication assessments.
@@ -14,7 +14,10 @@ Imports:
     ggplot2,
     httr2,
     jsonlite,
+    kableExtra,
+    knitr,
     purrr,
+    quadprog,
     readr,
     rprojroot,
     stringi,

@@ -45,24 +45,26 @@ credentials and private working caches are not distributed.
 identities, disclosure records and previously collected histories. These are
 research inputs, not separate three-paper or synthetic-control results.
 
-`../tabs/` contains the current generated analysis:
+Run `make analysis` from the repository root. The R objects in `data/derived/`
+are local build products. Use `readRDS()` to inspect them. Only generated LaTeX
+tables and manuscript numbers belong in `tabs/`.
 
-| Table | Row unit |
+| Object | Contents |
 |---|---|
-| `events.csv` | Original paper and its first recorded replication-report event |
-| `event_links.csv` | Original/report link used to establish chronology |
-| `eligibility.csv` | Original/window combination and reasons it is available or excluded |
-| `matches.csv` | Selected original/control/window match and distance |
-| `cases.csv` | Original/window contrast and matching-support diagnostics |
-| `changes.csv` | Original or control within a matched comparison |
-| `estimates.csv` | Window, outcome and sensitivity specification, with uncertainty |
-| `paths.csv`, `balance.csv`, `dependence.csv` | Annual paths, baseline differences and shared-report/control dependence |
+| `prepared_data.rds` | Inputs and the registry of original papers and report links |
+| `matched_data.rds` | Eligibility, matches, cases, changes and annual paths |
+| `results.rds` | Estimates, descriptive summaries and dependence diagnostics |
+| `design.rds` | Coverage and validation across matching histories |
+| `timing.rds` | Report date checks, agreement sample, influential papers and sensitivity |
+| `attempts.rds` | Changes for replicated papers, overlap by publication and report year, and direct contrasts |
+| `synthetic.rds` | Donor weights, annual paths, validation errors and synthetic estimates |
+| `pilot.rds` | Held-out predictions for the original and expanded pools |
 
 `five_year` matches on five pre-report years and measures change over the last
 three pre-report and first three post-report years. `three_year` uses three complete calendar years before and three after the report;
 `short` uses two before and one after. All omit the report year and stop in 2025.
 `article_id` identifies the original in a comparison; `control_id` identifies a
-selected control. In the stacked `changes.csv`, `paper_id` identifies the physical
+selected control. In the stacked `changes` data, `paper_id` identifies the physical
 paper and `case_id` the comparison. Reused papers retain their identifiers.
 
 `candidate_for_matching` means an event passed its screen. `contrast_available`
@@ -71,6 +73,36 @@ history was not collected under the spending cap; it never means zero citations.
 Missing source values remain missing, and duplicate keys or inconsistent year
 counts stop the analysis.
 
-`design_*.csv` report matching-history coverage, estimates on available and common
-samples, and held-out pre-report validation. Generated LaTeX tables and
-macros feed the research note directly.
+The comparison screen includes a post-analysis review of journal front and
+back matter, news, reviews and other nonresearch items. The manual exclusions
+record the title and DOI of each item. Their original histories remain in the
+collection so the screen can be audited.
+
+## December 2026 collection and checks
+
+The December refresh fills missing comparison histories in the original draw.
+It leaves the 5,600 earlier histories intact. All requests count articles and
+reviews through 2025. The index can change between retrieval dates, so the
+two collection waves need not represent identical database snapshots.
+The receipt for each paper records its URL, retrieval time and checksum.
+The December request accounting is in `raw/replications/refresh_cost.json`.
+Do not add overlapping account-level measurements to the request counts.
+
+The main analysis needs only the saved CSV files. The online steps are separate.
+`scripts/11_refresh_controls.R` caches missing responses in batches and
+`scripts/12_import_histories.R` verifies and incorporates them offline.
+The collector defaults to zero prepaid credit. Run only one collector at a time.
+
+The timing check in `timing.rds` (component `review`) compares each selected report's
+publisher year with OpenAlex. The `agreement` component keeps originals only
+when all selected links agree. Agreement does not rule out a public preprint.
+
+For the comparison-pool pilot, `scripts/13_expand_pilot.R` selects the first 12
+qualifying journal-year groups by the stored hash of their query, restricting
+the November counts to 41–80 papers. `scripts/14_pilot_candidates.R` applies the
+same screening rules as the main analysis. The original sample is retained
+when the index changes. `pilot/extra.csv` holds the additional candidates and
+`pilot/receipts.csv` records their citation queries. Run
+`make analysis` offline to regenerate `data/derived/pilot.rds`.
+It fits using years −5 through −3 and evaluates levels and changes in years
+−2 and −1. Each comparison uses the same original under both designs.

@@ -8,8 +8,8 @@ repository-code: "https://github.com/recite/i4r_response"
 url: "https://github.com/recite/i4r_response"
 abstract: >-
   An R research pipeline for citation comparisons around replication assessments,
-  using I4R and FLoRA source records. Collection is incomplete and outcome-specific
-  estimates remain exploratory.
+  using I4R and FLoRA source records. The comparison uses complete citation histories
+  for the sampled papers and reports exploratory estimates.
 license: MIT
 keywords:
   - replication

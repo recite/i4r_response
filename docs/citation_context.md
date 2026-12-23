@@ -62,3 +62,20 @@ both initial values and a reason. Lack of accessible text remains missing; do no
 code the abstract as if the full paper were read. Do not replace inaccessible
 sampled works with convenient available ones. A replacement wave requires a new
 sampling record and inclusion probabilities.
+
+## Sampling check, December 2026
+
+The existing draw covers the first full calendar year after each proposed
+public-by date. Run `Rscript scripts/15_context_sample.R` with the supplied claim
+packets and works inventory to add a sample from the preceding calendar year.
+The script preserves the 49 existing selections and samples up to five papers
+per assessment from the earlier year, ordered by OpenAlex ID before the seeded
+draw. The resulting 40 earlier selections and 49 later ones are a review queue.
+No selection depends on whether a document could be downloaded.
+
+Only six of the eleven originals had been published for a full calendar year
+before their proposed disclosure year. The other five need separate treatment.
+Three earlier citing records even predate the original's recorded publication.
+Verify versions and dates before counting these as genuine earlier uses.
+An indexed reference or a downloaded document alone cannot establish reliance.
+The public draw and proposed claims are in `data/raw/context/`. The retrieval log omits local file paths, raw errors, and signed query parameters. References to private caches in the claim notes are provenance only.

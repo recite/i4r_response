@@ -1,0 +1,13 @@
+event_id,journal_id,year,type,status,query_filter,pool_count,sample_size,seed,complete_pool,detail
+sample_03119eeff1388647,https://openalex.org/S53787413,1988,article,complete,"primary_location.source.id:https://openalex.org/S53787413,publication_year:1988,type:article",44,20,20261028,False,
+sample_03200a0e35e81b03,https://openalex.org/S40137911,2013,article,complete,"primary_location.source.id:https://openalex.org/S40137911,publication_year:2013,type:article",75,20,20261028,False,
+sample_0460cfa10fce8da1,https://openalex.org/S163545350,2010,article,complete,"primary_location.source.id:https://openalex.org/S163545350,publication_year:2010,type:article",74,20,20261028,False,
+sample_0828b43a01d17db0,https://openalex.org/S117778295,2004,article,complete,"primary_location.source.id:https://openalex.org/S117778295,publication_year:2004,type:article",59,20,20261028,False,
+sample_08aec6c335e007ac,https://openalex.org/S58535122,2008,article,complete,"primary_location.source.id:https://openalex.org/S58535122,publication_year:2008,type:article",77,20,20261028,False,
+sample_0a537b1d633918c4,https://openalex.org/S95323914,1990,article,complete,"primary_location.source.id:https://openalex.org/S95323914,publication_year:1990,type:article",72,20,20261028,False,
+sample_0c20574148bf3f44,https://openalex.org/S10288104,2002,article,complete,"primary_location.source.id:https://openalex.org/S10288104,publication_year:2002,type:article",66,20,20261028,False,
+sample_0df7addefcabda10,https://openalex.org/S148068116,2005,article,complete,"primary_location.source.id:https://openalex.org/S148068116,publication_year:2005,type:article",55,20,20261028,False,
+sample_1245b123b51dbd45,https://openalex.org/S119146558,2005,article,complete,"primary_location.source.id:https://openalex.org/S119146558,publication_year:2005,type:article",59,20,20261028,False,
+sample_152ba5fa58438899,https://openalex.org/S157620343,2004,article,complete,"primary_location.source.id:https://openalex.org/S157620343,publication_year:2004,type:article",46,20,20261028,False,
+sample_1954d0bb2e2bb464,https://openalex.org/S62013203,2007,article,complete,"primary_location.source.id:https://openalex.org/S62013203,publication_year:2007,type:article",41,20,20261028,False,
+sample_1a0488eb27f85e5c,https://openalex.org/S64744539,2014,article,complete,"primary_location.source.id:https://openalex.org/S64744539,publication_year:2014,type:article",69,20,20261028,False,

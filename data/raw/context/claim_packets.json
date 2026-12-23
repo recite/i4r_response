@@ -1,0 +1,948 @@
+{
+  "schema_version": "dated-atomic-claim-review-1",
+  "reviewer_id": "model_gpt_6_astra",
+  "review_date": "2026-11-04",
+  "status": "proposed claim packets; no citation judgments made",
+  "verification_scope": "Independent inspection of relevant report/response passages and date evidence; no downloaded research code executed or original analyses rerun. Cached identities checked for all11. Complete original articles not reread; claim wording anchored to assessment quotations, source metadata and replies.",
+  "global_temporal_rule": "Public-by dates are supported upper bounds, not proofs of no earlier circulation. All cited-work version dates still require checking. Sources downloaded in2026 do not prove archived bytes identical at issue date. Use separate first-public-version sensitivity.",
+  "global_measurement_rule": "Atomic claims within an original are dependent. Deduplicate citing works for original-level shares. Generic favorable citations can be unaffected; use precise claim/magnitude/design scope. Do not silently broaden fixed queue after seeing citing passages.",
+  "critical_findings": [
+    "DP021 prose overstates disappearance after Rubin aggregation: low-education sons Science retains10% significance in Table1 before BRR.",
+    "DP049 central incremental-community-information result survives; DP092 is a single robustness error.",
+    "DP095 replicator extra lag is not isolated coding correction; authors corrected negative GMM estimates survive.",
+    "DP108 city-only minority coefficient remains significant at5%; additional race coding/clustering choices must stay separate. Mothers-outcome scope requires adjudication if encountered.",
+    "DP292 corrected IV does not uniformly attenuate point estimates; earliest-year2023/2024 ambiguity remains.",
+    "DP2942021 correction weakens preferred first stage; replacement HDI estimate strengthens. Do not backdate2026 HDI coding problems.",
+    "Festival income significance survives coding repair with Conley SE. Development-index changes quoted from2026 cannot automatically date to2024.",
+    "dp2262025 sample straddles subsequent extended critique and June retraction; apply per-citing-version event chronology."
+  ],
+  "evidence": {
+    "dp_020": {
+      "url": "https://www.econstor.eu/bitstream/10419/268943/1/I4R-DP020.pdf",
+      "cache_path": "private-data/i4r/documents/dp_020_download_0.pdf",
+      "sha256": "0ac5146fb51ba227483e766c96cdc6526470a80ec20e48112729d37849742800",
+      "locator": "PDF pp4\u201311, Tables1\u20133; issue cover p3, March10 updated version",
+      "read_status": "inspected relevant extracted source passages in this review"
+    },
+    "dp_021": {
+      "url": "https://www.econstor.eu/bitstream/10419/268944/1/I4R-DP021.pdf",
+      "cache_path": "private-data/i4r/documents/dp_021_download_0.pdf",
+      "sha256": "d3f1cf8073805528a87de57ef7db6c2830666ef0d6051ce046919224a5b2202c",
+      "locator": "PDF pp4,6\u201311,15 (Table1); Table1 numerical values take priority over overstated prose",
+      "read_status": "inspected relevant extracted source passages in this review"
+    },
+    "dp_049": {
+      "url": "https://www.econstor.eu/bitstream/10419/274139/1/I4R-DP049.pdf",
+      "cache_path": "private-data/i4r/documents/dp_049_download_0.pdf",
+      "sha256": "aaba1325b35743c07d13255b5b8b50ff05a9f1b23671c93fa49f71158668cbb6",
+      "locator": "PDF pp6\u20137, Tables1\u20133; August2023 issue cover p3",
+      "read_status": "inspected relevant extracted source passages in this review"
+    },
+    "dp_092": {
+      "url": "https://www.econstor.eu/bitstream/10419/280689/1/I4R-DP092.pdf",
+      "cache_path": "private-data/i4r/documents/dp_092_download_0.pdf",
+      "sha256": "24b197a00a7ccb58e410c7a1369c632f4588265936067284812eac5bf580cf15",
+      "locator": "PDF pp9\u201310, Table2; December2023 issue cover p3",
+      "read_status": "inspected relevant extracted source passages in this review"
+    },
+    "dp_095": {
+      "url": "https://www.econstor.eu/bitstream/10419/280692/1/I4R-DP095.pdf",
+      "cache_path": "private-data/i4r/documents/dp_095_download_0.pdf",
+      "sha256": "40e5525a3fd7ad9bb1be8bbcfcddf0d90e29a6087e80fa5af68cfe0898c08da9",
+      "locator": "PDF pp7\u20138,12 Table1; December2023 issue cover p3",
+      "read_status": "inspected relevant extracted source passages in this review"
+    },
+    "dp_096": {
+      "url": "https://www.econstor.eu/bitstream/10419/280693/1/I4R-DP096.pdf",
+      "cache_path": "private-data/i4r/documents/dp_096_download_0.pdf",
+      "sha256": "702657b0682f2c4d2b16ea732d03c35f71ea168531469a207e5634fadb029a53",
+      "locator": "PDF pp5\u20137, corrected Table1; December2023 issue cover p3",
+      "read_status": "inspected relevant extracted source passages in this review"
+    },
+    "dp_108": {
+      "url": "https://www.econstor.eu/bitstream/10419/286601/1/I4R-DP108.pdf",
+      "cache_path": "private-data/i4r/documents/dp_108_download_0.pdf",
+      "sha256": "6933b0111b44297a51b316faf2a34d254e8ad196c99cfc7a16edcc0a5bd30a5c",
+      "locator": "PDF pp4,9\u201311; March2024 issue cover p3",
+      "read_status": "inspected relevant extracted source passages in this review"
+    },
+    "dp_109": {
+      "url": "https://www.econstor.eu/bitstream/10419/286602/1/I4R-DP109.pdf",
+      "cache_path": "private-data/i4r/documents/dp_109_download_0.pdf",
+      "sha256": "4e4f76bfdee8ba3f234bef646d1930e856099e439f8fb9cc728a333bfc2015c4",
+      "locator": "PDF pp5\u20138; March2024 issue cover p3",
+      "read_status": "inspected relevant extracted source passages in this review"
+    },
+    "dp_124": {
+      "url": "https://www.econstor.eu/bitstream/10419/295222/1/I4R-DP124.pdf",
+      "cache_path": "private-data/i4r/documents/dp_124_download_0.pdf",
+      "sha256": "6cb973d6c8fffb0c4cc8a0d06f09236e87fca4f4af8e16f06980708a1dedda5b",
+      "locator": "PDF pp6,17; May2024 issue cover p3",
+      "read_status": "inspected relevant extracted source passages in this review"
+    },
+    "dp_226": {
+      "url": "https://www.econstor.eu/bitstream/10419/316398/1/I4R-DP226.pdf",
+      "cache_path": "private-data/i4r/documents/dp_226_download_0.pdf",
+      "sha256": "f540d945d3347d3516c128409952f1c11a573488a830aeb5884eb51dfabbf363",
+      "locator": "PDF pp4,6\u20138; retrospective chronology on p4",
+      "read_status": "inspected relevant extracted source passages in this review"
+    },
+    "dp_227": {
+      "url": "https://www.econstor.eu/bitstream/10419/316399/1/I4R-DP227.pdf",
+      "cache_path": "private-data/i4r/documents/dp_227_download_0.pdf",
+      "sha256": "a42ee38bc3d2e55c985154d0baacc19212a1243bf3930e76d57a6ad541520da0",
+      "locator": "Historical scope checked using Harvard July2020 report and SSRN, rather than using this later report to backdate additions",
+      "read_status": "Current cached PDF hashed for provenance; historical2020 primary full report and abstract inspected for substantive/time scope instead."
+    },
+    "dp_292": {
+      "url": "https://www.econstor.eu/bitstream/10419/339573/1/I4R-DP292.pdf",
+      "cache_path": "private-data/i4r/documents/dp_292_download_0.pdf",
+      "sha256": "c83eac87ebb89abdef01d3ae353278b6cb7ca7bbe8cfded0c6d76363d5796748",
+      "locator": "PDF pp5\u20136,11\u201314, Table1; April2026 issue cover p3; use historical blog for pre2025 scope",
+      "read_status": "inspected relevant extracted source passages in this review"
+    },
+    "dp_294": {
+      "url": "https://www.econstor.eu/bitstream/10419/341113/1/I4R-DP294.pdf",
+      "cache_path": "private-data/i4r/documents/dp_294_download_0.pdf",
+      "sha256": "e71cbe85b85fa564fe38ab65e4dc52c403f9c220cb3fd7d995281c2375505388",
+      "locator": "PDF pp8\u20139,21\u201322; May2026 issue cover p3; use2021 evidence for pre2022 scope",
+      "read_status": "inspected relevant extracted source passages in this review"
+    },
+    "festivals2024": {
+      "url": "https://osf.io/download/d3seq/",
+      "cache_path": "private-data/i4r/documents/report_5437ba586f46_6602ddb1d9031c00ef03a99b.pdf",
+      "sha256": "1e8cc5787ad644f1adc19069e9b0123e4476fc54ff83bc16a9b9d0244302f076",
+      "locator": "PDF pp1,4,9\u201310; Table1",
+      "read_status": "inspected relevant extracted source passages in this review"
+    },
+    "lipscomb2021_reply": {
+      "url": "https://www.mollylipscomb.com/_files/ugd/a200af_629245100d8f46f592f171ada715c492.pdf",
+      "cache_path": "private-data/i4r/event_evidence/lipscomb_reply2021.pdf",
+      "sha256": "7453e047f402ea66c1401878f618e1f96fe3f9b98ecb3d6fd9c166e89e07d382",
+      "locator": "PDF pp1\u20134; Table1 row9; author proposed replacement specification and Table2",
+      "read_status": "inspected relevant extracted source passages in this review"
+    },
+    "ciacci2024_public_post": {
+      "url": "https://x.com/johannarickne/status/1773002832632836549",
+      "cache_path": "private-data/i4r/event_evidence/ciacci_public_tweet.json",
+      "sha256": "6a4e64efd09a623ee224d2dfc6ef765b090fed92a5dcd8ed525c326b2442dfb6",
+      "locator": "created_at and text; root post identifies original and erroneous regression command",
+      "read_status": "inspected relevant extracted source passages in this review"
+    },
+    "troccoli2021_ssrn": {
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3744650",
+      "cache_path": null,
+      "sha256": null,
+      "hash_status": "Web tool inspected primary page; response bytes not exported. No fabricated content hash.",
+      "locator": "Posting header and abstract",
+      "evidence": "SSRN primary search result reports Posted11Feb2021, written7Dec2020, identifying both maternal-education groups and the PISA-imputation critique. Direct open403; indexed source text was readable."
+    },
+    "spamann2020_ssrn": {
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3645463",
+      "cache_path": null,
+      "sha256": null,
+      "hash_status": "Web tool inspected primary page; response bytes not exported. No fabricated content hash.",
+      "locator": "Posting header and abstract",
+      "evidence": "Posted5Aug2020, written7Jul2020; identifies coding/data errors, roughly two-thirds attenuation and separate enlarged-sample analysis. Direct open403; primary indexed text readable."
+    },
+    "spamann2020_full": {
+      "url": "https://laweconcenter.law.harvard.edu/wp-content/uploads/2024/11/Spamann_1036.pdf",
+      "cache_path": null,
+      "sha256": null,
+      "hash_status": "Web tool inspected primary page; response bytes not exported. No fabricated content hash.",
+      "locator": "PDF pp4\u20139, sections1\u20132; Table1",
+      "evidence": "July2020 version separates city/time matching, pollution-data handling, judicial-merits restriction, and later extended-sample analysis. Current2024 URL directory is not the disclosure date."
+    },
+    "bensch2021_ssrn": {
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID3980178_code920036.pdf?abstractid=3980178&mirid=1",
+      "cache_path": null,
+      "sha256": null,
+      "hash_status": "Web tool inspected primary page; response bytes not exported. No fabricated content hash.",
+      "locator": "Posting header and abstract",
+      "evidence": "SSRN primary indexed page: Posted10Dec2021, written30Oct2021. Inconsistent Amazon demarcations and resulting loss of precision are explicitly identified."
+    },
+    "wiebe2024_blog": {
+      "url": "https://michaelwiebe.com/blog/2024/01/moretti_summary",
+      "cache_path": null,
+      "sha256": null,
+      "hash_status": "Web tool inspected primary page; response bytes not exported. No fabricated content hash.",
+      "locator": "January22,2024 header; paragraphs4\u201311",
+      "evidence": "Explicitly describes absent time-zero event interaction and erroneous cross-city first differences in the instrument. It limits causal interpretation while retaining the positive association."
+    },
+    "montero2023_erratum": {
+      "url": "https://www.journals.uchicago.edu/doi/10.1086/725234",
+      "cache_path": null,
+      "sha256": null,
+      "hash_status": "Web tool inspected primary page; response bytes not exported. No fabricated content hash.",
+      "locator": "6July2023 header; main text paragraphs1\u20135",
+      "evidence": "Author acknowledges erroneous household-module merge and insufficient corrected sample for earnings/inequality; crop specialization/productivity results unaffected."
+    },
+    "troccoli2022_conference": {
+      "url": "https://www.aeaweb.org/conference/2023/program/paper/rK97NRaF",
+      "cache_path": null,
+      "sha256": null,
+      "hash_status": "Web tool inspected primary page; response bytes not exported. No fabricated content hash.",
+      "locator": "August12,2022 manuscript; PDF pp5\u20138 and12 Table1",
+      "evidence": "Contains BRR and imputation calculations, including low-education sons Science one-star Rubin result; manuscript date and2023 conference URL do not establish public BRR availability before2022."
+    },
+    "heyes2022_reply": {
+      "url": "https://pubs.aeaweb.org/doi/abs/10.1257/app.20200068",
+      "cache_path": null,
+      "sha256": null,
+      "hash_status": "Web tool inspected primary page; response bytes not exported. No fabricated content hash.",
+      "locator": "October2022 publisher abstract",
+      "evidence": "Authors report corrected main linear results remain significant; this later defense is not public-before2021 evidence."
+    }
+  },
+  "bundles": [
+    {
+      "assessment_id": "dp_020_error",
+      "source_id": "dp_020",
+      "original": {
+        "article_id": "i4r_9008b2600de80c",
+        "doi": "10.1086/717042",
+        "title": "Cooperative Property Rights and Development: Evidence from Land Reform in El Salvador",
+        "openalex_id": "https://openalex.org/W3198801792",
+        "identity_check": "DOI and title matched cached identity record, queue and report target/reference; original full text not independently reread in full",
+        "identity_cache_path": "private-data/i4r/identities/i4r_9008b2600de80c.json",
+        "identity_sha256": "56302e397b10778b1653acb5e1f11a48d2fe91e3710768c1fc0db157fdeda43f"
+      },
+      "sample_years": [
+        2024
+      ],
+      "sample_size": 1,
+      "disclosure": {
+        "earliest_supported_public_by": "2023-03",
+        "first_ever_disclosure_proven": false,
+        "evidence_ids": [
+          "dp_020"
+        ],
+        "caveat": "Review directly verifies dated March2023 series version; inherited February author-hosted version could not be retrieved here. This month uncertainty does not change first-full-year2024. July2023 author erratum independently confirms core scope."
+      },
+      "scope_supported_before_sample_year": "Worker earnings, inequality, and lower-tail earnings interpretation affected by duplicate records and sample-restriction errors.",
+      "unaffected_or_surviving_claims": "Crop specialization and staple/cash-crop productivity comparisons.",
+      "exclude_from_baseline_correction_scope": "Do not generalize earnings failure to all land-reform outcomes; do not treat March10 correction to the replicators own standard-error table as an original-study error.",
+      "atomic_claims": [
+        {
+          "claim_id": "dp_020_mean_income_v1",
+          "assessment_id": "dp_020_error",
+          "original_claim": "Cooperative workers have higher household income per capita in the RD design.",
+          "corrected_interpretation": "After deduplication, broad-bandwidth estimate falls about75% and is imprecise; narrow-bandwidth estimate changes sign and is imprecise. This is loss of supporting evidence, not proof of lower true incomes.",
+          "assessment_class": "data_error",
+          "centrality": "central",
+          "evidence_ids": [
+            "dp_020",
+            "montero2023_erratum"
+          ],
+          "public_before_sample_year": true,
+          "reported_quantitative_contrast": {
+            "broad_p": 0.684,
+            "narrow_p": 0.566
+          }
+        },
+        {
+          "claim_id": "dp_020_income_inequality_v1",
+          "assessment_id": "dp_020_error",
+          "original_claim": "Cooperatives causally compress the within-property income distribution.",
+          "corrected_interpretation": "Enforcing the described minimum five unique workers leaves insufficient treated support: one above-threshold property-year in broad bandwidth and none in narrow bandwidth. The stated inequality design cannot support the claim.",
+          "assessment_class": "data_and_implementation_error",
+          "centrality": "central",
+          "evidence_ids": [
+            "dp_020",
+            "montero2023_erratum"
+          ],
+          "public_before_sample_year": true,
+          "reported_quantitative_contrast": {
+            "broad_corrected_n": 70,
+            "broad_treated_n": 1,
+            "narrow_control_n": 26,
+            "narrow_treated_n": 0
+          }
+        },
+        {
+          "claim_id": "dp_020_lower_tail_income_v1",
+          "assessment_id": "dp_020_error",
+          "original_claim": "Cooperative earnings policies disproportionately benefit the lowest income quantiles.",
+          "corrected_interpretation": "Corrected data and removal of an unwarranted quantile-regression restriction no longer support the lower-tail interpretation.",
+          "assessment_class": "data_error_plus_specification_repair",
+          "centrality": "secondary",
+          "evidence_ids": [
+            "dp_020"
+          ],
+          "public_before_sample_year": true,
+          "caveat": "This contrast also removes a restriction inappropriate for individual-level quantile analysis and adds stated age controls; not pure deduplication."
+        }
+      ]
+    },
+    {
+      "assessment_id": "dp_021_error",
+      "source_id": "dp_021",
+      "original": {
+        "article_id": "i4r_ece0397b04bfa9",
+        "doi": "10.1111/ecoj.12493",
+        "title": "Paid Parental Leave and Children\u2019s Schooling Outcomes",
+        "openalex_id": "https://openalex.org/W2618893046",
+        "identity_check": "DOI and title matched cached identity record, queue and report target/reference; original full text not independently reread in full",
+        "identity_cache_path": "private-data/i4r/identities/i4r_ece0397b04bfa9.json",
+        "identity_sha256": "37769d176de78af889382d89af48c1b020fcfd0cfd71fbc5f95793afd886325d"
+      },
+      "sample_years": [
+        2022
+      ],
+      "sample_size": 5,
+      "disclosure": {
+        "earliest_supported_public_by": "2021-02-11",
+        "first_ever_disclosure_proven": false,
+        "evidence_ids": [
+          "troccoli2021_ssrn"
+        ],
+        "caveat": "The2021 abstract establishes imputation critique. Earliest public BRR-specific scope remains unverified; a2022-dated manuscript and2023 I4R version contain BRR but do not establish that it was public before2022. Numeric contrasts below are from the2023 table and are retrospective details of the documented imputation problem."
+      },
+      "scope_supported_before_sample_year": "Reported large reading/science effects for sons by maternal education depend on PISA plausible values and omitted imputation uncertainty.",
+      "unaffected_or_surviving_claims": "Original full-sample absence of statistically significant average effects; policy/reform description and identification setup.",
+      "exclude_from_baseline_correction_scope": "Do not label every parental-leave effect zero; do not apply later BRR-specific criticism as certainly public in2021; no accusation of intentional selection.",
+      "atomic_claims": [
+        {
+          "claim_id": "dp_021_high_mother_reading_v1",
+          "assessment_id": "dp_021_error",
+          "original_claim": "An extra year of paid parental leave changes sons' reading scores by 33.12% of an SD for high-education mothers.",
+          "corrected_interpretation": "Five-plausible-value aggregation gives 12.58% SD with SE22.98; estimate remains compatible with zero at5%. BRR increases SE to23.27, but earliest BRR-specific public date is unresolved.",
+          "assessment_class": "statistical_inference_error",
+          "centrality": "central subgroup",
+          "evidence_ids": [
+            "dp_021",
+            "troccoli2021_ssrn"
+          ],
+          "public_before_sample_year": true,
+          "reported_quantitative_contrast": {
+            "original_pct_sd": 33.12,
+            "original_se": 14.99,
+            "rubin_pct_sd": 12.58,
+            "rubin_se": 22.98,
+            "rubin_brr_se": 23.27
+          },
+          "caveat": "Single plausible value is not intrinsically a biased estimator; key concern is omitted uncertainty and sensitivity in small subgroups. Small sample difference2840vs2860 means not a perfectly identical-data correction."
+        },
+        {
+          "claim_id": "dp_021_high_mother_science_v1",
+          "assessment_id": "dp_021_error",
+          "original_claim": "An extra year of paid parental leave changes sons' science scores by 40.4% of an SD for high-education mothers.",
+          "corrected_interpretation": "Five-plausible-value aggregation gives 21.4% SD with SE21.38; estimate remains compatible with zero at5%. BRR increases SE to21.48, but earliest BRR-specific public date is unresolved.",
+          "assessment_class": "statistical_inference_error",
+          "centrality": "central subgroup",
+          "evidence_ids": [
+            "dp_021",
+            "troccoli2021_ssrn"
+          ],
+          "public_before_sample_year": true,
+          "reported_quantitative_contrast": {
+            "original_pct_sd": 40.4,
+            "original_se": 11.45,
+            "rubin_pct_sd": 21.4,
+            "rubin_se": 21.38,
+            "rubin_brr_se": 21.48
+          },
+          "caveat": "Single plausible value is not intrinsically a biased estimator; key concern is omitted uncertainty and sensitivity in small subgroups. Small sample difference2840vs2860 means not a perfectly identical-data correction."
+        },
+        {
+          "claim_id": "dp_021_low_mother_reading_v1",
+          "assessment_id": "dp_021_error",
+          "original_claim": "An extra year of paid parental leave changes sons' reading scores by -26.63% of an SD for low-education mothers.",
+          "corrected_interpretation": "Five-plausible-value aggregation gives -21.45% SD with SE13.31; estimate remains compatible with zero at5%. BRR increases SE to16.45, but earliest BRR-specific public date is unresolved.",
+          "assessment_class": "statistical_inference_error",
+          "centrality": "central subgroup",
+          "evidence_ids": [
+            "dp_021",
+            "troccoli2021_ssrn"
+          ],
+          "public_before_sample_year": true,
+          "reported_quantitative_contrast": {
+            "original_pct_sd": -26.63,
+            "original_se": 12.87,
+            "rubin_pct_sd": -21.45,
+            "rubin_se": 13.31,
+            "rubin_brr_se": 16.45
+          },
+          "caveat": "Single plausible value is not intrinsically a biased estimator; key concern is omitted uncertainty and sensitivity in small subgroups. Small sample difference2840vs2860 means not a perfectly identical-data correction."
+        },
+        {
+          "claim_id": "dp_021_low_mother_science_v1",
+          "assessment_id": "dp_021_error",
+          "original_claim": "An extra year of paid parental leave changes sons' science scores by -23.25% of an SD for low-education mothers.",
+          "corrected_interpretation": "Five-plausible-value aggregation gives -21.22% SD with SE12.02; estimate remains compatible with zero at5%. BRR increases SE to15.61, but earliest BRR-specific public date is unresolved.",
+          "assessment_class": "statistical_inference_error",
+          "centrality": "central subgroup",
+          "evidence_ids": [
+            "dp_021",
+            "troccoli2021_ssrn"
+          ],
+          "public_before_sample_year": true,
+          "reported_quantitative_contrast": {
+            "original_pct_sd": -23.25,
+            "original_se": 13.38,
+            "rubin_pct_sd": -21.22,
+            "rubin_se": 12.02,
+            "rubin_brr_se": 15.61
+          },
+          "caveat": "Single plausible value is not intrinsically a biased estimator; key concern is omitted uncertainty and sensitivity in small subgroups. Small sample difference2840vs2860 means not a perfectly identical-data correction. Critical internal inconsistency: report prose says no Rubin estimates significant, but Table1 marks this estimate significant at10%; only BRR removes that marginal significance."
+        }
+      ]
+    },
+    {
+      "assessment_id": "dp_049_error",
+      "source_id": "dp_049",
+      "original": {
+        "article_id": "i4r_9add9d2fff6627",
+        "doi": "10.1257/aer.20200751",
+        "title": "Targeting High Ability Entrepreneurs Using Community Information: Mechanism Design in the Field",
+        "openalex_id": "https://openalex.org/W2783385777",
+        "identity_check": "DOI and title matched cached identity record, queue and report target/reference; original full text not independently reread in full",
+        "identity_cache_path": "private-data/i4r/identities/i4r_9add9d2fff6627.json",
+        "identity_sha256": "f480e375d66d82d99479ba2375979c024218cf5fcaa760653a65afc808596f1f"
+      },
+      "sample_years": [
+        2024
+      ],
+      "sample_size": 5,
+      "disclosure": {
+        "earliest_supported_public_by": "2023-08",
+        "first_ever_disclosure_proven": false,
+        "evidence_ids": [
+          "dp_049"
+        ],
+        "caveat": "August2023 issue cover is located public issue; May31 internal manuscript date not independently verified as public."
+      },
+      "scope_supported_before_sample_year": "Income-outcome comparison of community rankings with observables-only targeting.",
+      "unaffected_or_surviving_claims": "Incremental predictive value of community information conditional on observables; experimental grant returns and mechanism design conclusions.",
+      "exclude_from_baseline_correction_scope": "Do not treat general evidence for community targeting as reliance on the reversed comparison; do not mix separate outlier/functional-form robustness into coding correction.",
+      "atomic_claims": [
+        {
+          "claim_id": "dp_049_income_ranking_comparison_v1",
+          "assessment_id": "dp_049_error",
+          "original_claim": "Community rankings predict income returns better than observables alone.",
+          "corrected_interpretation": "Correcting terciles inadvertently based on predicted profits makes observables the better predictor for income too; community information still adds value conditional on observables.",
+          "assessment_class": "coding_error",
+          "centrality": "secondary",
+          "evidence_ids": [
+            "dp_049"
+          ],
+          "public_before_sample_year": true,
+          "reported_quantitative_contrast": {
+            "income_top_controls_original": 1157.509,
+            "income_top_controls_corrected": 4426.341,
+            "income_controls_plus_rank_original": 3559.464,
+            "income_controls_plus_rank_corrected": 4921.151
+          }
+        }
+      ]
+    },
+    {
+      "assessment_id": "dp_092_error",
+      "source_id": "dp_092",
+      "original": {
+        "article_id": "i4r_40a2331682db05",
+        "doi": "10.1111/ajps.12594",
+        "title": "Public Infrastructure and Economic Development: Evidence from Postal Systems",
+        "openalex_id": "https://openalex.org/W3135648053",
+        "identity_check": "DOI and title matched cached identity record, queue and report target/reference; original full text not independently reread in full",
+        "identity_cache_path": "private-data/i4r/identities/i4r_40a2331682db05.json",
+        "identity_sha256": "9fbc2b31798dc619a734f4ec260ae35e7d444787999c6a13418b6898fa5db059"
+      },
+      "sample_years": [
+        2024
+      ],
+      "sample_size": 5,
+      "disclosure": {
+        "earliest_supported_public_by": "2023-12",
+        "first_ever_disclosure_proven": false,
+        "evidence_ids": [
+          "dp_092"
+        ],
+        "caveat": "December2023 series issue."
+      },
+      "scope_supported_before_sample_year": "Claim of robustness to restricting to states in which all county borders are stable.",
+      "unaffected_or_surviving_claims": "Full-sample postal-infrastructure relationship, including unchanged preferred median-income estimate; separate minimally-changing-border robustness survives.",
+      "exclude_from_baseline_correction_scope": "World Bank region controls in cross-country analysis are a robustness choice, not the stable-border implementation error; generic infrastructure-development citations are outside this narrow affected claim.",
+      "atomic_claims": [
+        {
+          "claim_id": "dp_092_stable_border_robustness_v1",
+          "assessment_id": "dp_092_error",
+          "original_claim": "Postal infrastructure predicts long-run income even among states where no county borders changed.",
+          "corrected_interpretation": "Code included states with any stable county instead of all counties stable. Correct stated sample yields much smaller and imprecise estimate; report explicitly says this does not invalidate the original claims.",
+          "assessment_class": "implementation_error_in_robustness",
+          "centrality": "secondary",
+          "evidence_ids": [
+            "dp_092"
+          ],
+          "public_before_sample_year": true,
+          "reported_quantitative_contrast": {
+            "reported_robustness": 0.044,
+            "reported_se": 0.023,
+            "reported_n": 805,
+            "corrected": 0.008,
+            "corrected_se": 0.032,
+            "corrected_n": 459,
+            "main_unchanged": 0.081,
+            "main_se": 0.01
+          }
+        }
+      ]
+    },
+    {
+      "assessment_id": "dp_095_error",
+      "source_id": "dp_095",
+      "original": {
+        "article_id": "i4r_943c99d2618261",
+        "doi": "10.1093/ej/ueac081",
+        "title": "Finance and Green Growth",
+        "openalex_id": "https://openalex.org/W4307643587",
+        "identity_check": "DOI and title matched cached identity record, queue and report target/reference; original full text not independently reread in full",
+        "identity_cache_path": "private-data/i4r/identities/i4r_943c99d2618261.json",
+        "identity_sha256": "1142df322eda5f5362b19e27ee736ef7a2328d7e9406175259a3218222648b62"
+      },
+      "sample_years": [
+        2024
+      ],
+      "sample_size": 5,
+      "disclosure": {
+        "earliest_supported_public_by": "2023-12",
+        "first_ever_disclosure_proven": false,
+        "evidence_ids": [
+          "dp_095",
+          "dp_096"
+        ],
+        "caveat": "Critique and author reply both December2023 issues;2025 formal correction is later confirmation."
+      },
+      "scope_supported_before_sample_year": "GMM endogeneity implementation, GMM effect magnitudes, and claimed country-clustered inference.",
+      "unaffected_or_surviving_claims": "General equity-finance/green-innovation conclusions retained by original authors; OLS, IV and firm-level evidence must be distinguished from affected GMM estimates.",
+      "exclude_from_baseline_correction_scope": "Replicators extra lag is disputed and is not the isolated correction; weak-instrument tests and changing country samples are separate analyses.",
+      "atomic_claims": [
+        {
+          "claim_id": "dp_095_gmm_endogeneity_magnitude_v1",
+          "assessment_id": "dp_095_error",
+          "original_claim": "Reported GMM estimates implement endogenous finance/equity regressors and support the original effect magnitudes.",
+          "corrected_interpretation": "Authors acknowledge missing endogenous-variable options. Corrected GMM estimates retain mostly negative equity effects with smaller magnitudes. Not a universal disappearance of the stock-market relationship.",
+          "assessment_class": "coding_error",
+          "centrality": "secondary estimator",
+          "evidence_ids": [
+            "dp_095",
+            "dp_096"
+          ],
+          "public_before_sample_year": true,
+          "reported_quantitative_contrast": {
+            "author_corrected_equity_country": -0.0435,
+            "author_conventional_se": 0.0213,
+            "author_conventional_p": 0.0416,
+            "replicator_extra_lag_equity": -0.0106
+          },
+          "caveat": "Do not interpret the fourfold difference between replicator and author corrected estimates as a coding-error-only effect."
+        },
+        {
+          "claim_id": "dp_095_country_clustered_precision_v1",
+          "assessment_id": "dp_095_error",
+          "original_claim": "Reported country-panel precision reflects the country clustering described in text.",
+          "corrected_interpretation": "Text and table notes conflict; authors acknowledge description inconsistency. Corrected country GMM equity coefficient has p0.1147 with country clustering versus0.0416 under conventional errors.",
+          "assessment_class": "inference_description_error",
+          "centrality": "secondary",
+          "evidence_ids": [
+            "dp_095",
+            "dp_096"
+          ],
+          "public_before_sample_year": true,
+          "reported_quantitative_contrast": {
+            "coefficient": -0.0435,
+            "conventional_se": 0.0213,
+            "clustered_se": 0.0276,
+            "clustered_p": 0.1147
+          },
+          "caveat": "Table notes described heteroskedastic rather than clustered errors for non-GMM results; avoid saying every reported SE was falsely labeled everywhere."
+        }
+      ]
+    },
+    {
+      "assessment_id": "dp_108_error",
+      "source_id": "dp_108",
+      "original": {
+        "article_id": "i4r_f0ac45a4d0b553",
+        "doi": "10.1086/720140",
+        "title": "Sorting or Steering: The Effects of Housing Discrimination on Neighborhood Choice",
+        "openalex_id": "https://openalex.org/W3203294756",
+        "identity_check": "DOI and title matched cached identity record, queue and report target/reference; original full text not independently reread in full",
+        "identity_cache_path": "private-data/i4r/identities/i4r_f0ac45a4d0b553.json",
+        "identity_sha256": "fcf19ee3c934ed0029899f8e1ef4271e42c16d5f28ebbdda768be8989581bc6c"
+      },
+      "sample_years": [
+        2025
+      ],
+      "sample_size": 5,
+      "disclosure": {
+        "earliest_supported_public_by": "2024-03",
+        "first_ever_disclosure_proven": false,
+        "evidence_ids": [
+          "dp_108",
+          "dp_109"
+        ],
+        "caveat": "March2024 series critique and response; November22,2023 manuscript alone is not verified public availability."
+      },
+      "scope_supported_before_sample_year": "City-string correction weakens high-income-white-neighborhood steering contrasts.",
+      "unaffected_or_surviving_claims": "Overall evidence of racial housing discrimination; many other estimates survive and some strengthen.",
+      "exclude_from_baseline_correction_scope": "Dropping other-race testers versus coding a separate category and changing clustering are contested choices. Mothers/neighborhood outcomes are also affected in tables10, but they were not the inherited queued claim; see supplementary scope flag.",
+      "atomic_claims": [
+        {
+          "claim_id": "dp_108_minority_high_income_white_steering_v1",
+          "assessment_id": "dp_108_error",
+          "original_claim": "Minority homebuyers are steered away from high-income white neighborhoods.",
+          "corrected_interpretation": "City-name-only correction attenuates estimate; aggregate minority remains significant at5%.",
+          "assessment_class": "data_coding_error",
+          "centrality": "secondary",
+          "evidence_ids": [
+            "dp_108",
+            "dp_109"
+          ],
+          "public_before_sample_year": true,
+          "reported_quantitative_contrast": {
+            "original": -0.0265,
+            "city_only_corrected": -0.0143
+          },
+          "caveat": "Response preserves qualitative patterns; city plus alternative other-race coding is a different contrast."
+        },
+        {
+          "claim_id": "dp_108_black_high_income_white_steering_v1",
+          "assessment_id": "dp_108_error",
+          "original_claim": "Black homebuyers are steered away from high-income white neighborhoods.",
+          "corrected_interpretation": "City-name-only correction attenuates estimate and makes it statistically nonsignificant.",
+          "assessment_class": "data_coding_error",
+          "centrality": "secondary",
+          "evidence_ids": [
+            "dp_108",
+            "dp_109"
+          ],
+          "public_before_sample_year": true,
+          "reported_quantitative_contrast": {
+            "original": -0.0361,
+            "city_only_corrected": -0.0119
+          },
+          "caveat": "Response preserves qualitative patterns; city plus alternative other-race coding is a different contrast."
+        },
+        {
+          "claim_id": "dp_108_asian_high_income_white_steering_v1",
+          "assessment_id": "dp_108_error",
+          "original_claim": "Asian homebuyers are steered away from high-income white neighborhoods.",
+          "corrected_interpretation": "City-name-only correction attenuates estimate and makes it statistically nonsignificant.",
+          "assessment_class": "data_coding_error",
+          "centrality": "secondary",
+          "evidence_ids": [
+            "dp_108",
+            "dp_109"
+          ],
+          "public_before_sample_year": true,
+          "reported_quantitative_contrast": {
+            "original": -0.0258,
+            "city_only_corrected": -0.00578
+          },
+          "caveat": "Response preserves qualitative patterns; city plus alternative other-race coding is a different contrast."
+        }
+      ],
+      "supplementary_scope_flag": {
+        "evidence_ids": [
+          "dp_108",
+          "dp_109"
+        ],
+        "description": "DP108 PDF p10 describes city-only changes in mothers-school and neighborhood-quality estimates, including loss of significance for racial-minority/Black high-skill neighborhood effects and gains for single-parent-neighborhood effects. DP109 pp5,8 discusses combined city/race correction. Do not automatically call these unaffected, or expand the registered narrow steering bundle after seeing citations. Flag such citing uses for scope adjudication.",
+        "primary_scope_expansion_required": true
+      }
+    },
+    {
+      "assessment_id": "dp_226_error",
+      "source_id": "dp_226",
+      "original": {
+        "article_id": "i4r_bbc3a15a115bdf",
+        "doi": "10.1007/s00148-024-00984-2",
+        "title": "Banning the purchase of sex increases cases of rape: evidence from Sweden",
+        "openalex_id": "https://openalex.org/W4392815468",
+        "identity_check": "DOI and title matched cached identity record, queue and report target/reference; original full text not independently reread in full",
+        "identity_cache_path": "private-data/i4r/identities/i4r_bbc3a15a115bdf.json",
+        "identity_sha256": "50500e3893998fcd10bb452d5192dd2693f468d2bb8e671033e2a2ccdd756cac"
+      },
+      "sample_years": [
+        2025
+      ],
+      "sample_size": 3,
+      "disclosure": {
+        "earliest_supported_public_by": "2024-03-27",
+        "first_ever_disclosure_proven": false,
+        "evidence_ids": [
+          "ciacci2024_public_post",
+          "dp_226"
+        ],
+        "caveat": "Root post timestamp independently identifies regression-command error. Later report documents detailed mechanics; no March2024 full thread archive inspected."
+      },
+      "scope_supported_before_sample_year": "Main claimed44\u201362% rape increase from collinear RDiT treatment/year fixed effects.",
+      "unaffected_or_surviving_claims": "Institutional facts about the Swedish policy, background discussions, and methods unconnected to this result.",
+      "exclude_from_baseline_correction_scope": "Four alternative-strategy critiques were enabled by March2025 code and appear in May2025 report. Retraction June24,2025 must be separate time-varying event, not assumed known for all2025 citations.",
+      "atomic_claims": [
+        {
+          "claim_id": "dp_226_main_rdit_rape_v1",
+          "assessment_id": "dp_226_error",
+          "original_claim": "Sweden criminalizing sex purchase increased reported rape by44\u201362%.",
+          "corrected_interpretation": "Treatment is collinear with year fixed effects. Retained Stata coefficient reflects omitted regressors and seasonality rather than identified policy discontinuity. The stated model cannot identify the claimed effect.",
+          "assessment_class": "model_implementation_error",
+          "centrality": "central",
+          "evidence_ids": [
+            "ciacci2024_public_post",
+            "dp_226"
+          ],
+          "public_before_sample_year": true,
+          "caveat": "Alternative corrected models change specification and bandwidth; their small estimates are not pure coding repairs. Public thread assertion is not proof of exactly zero policy effect."
+        }
+      ]
+    },
+    {
+      "assessment_id": "dp_227_error",
+      "source_id": "dp_227",
+      "original": {
+        "article_id": "i4r_b909931e3840c4",
+        "doi": "10.1257/app.20170223",
+        "title": "Temperature and Decisions: Evidence from207,000 Court Cases",
+        "openalex_id": "https://openalex.org/W2799690146",
+        "identity_check": "DOI and title matched cached identity record, queue and report target/reference; original full text not independently reread in full",
+        "identity_cache_path": "private-data/i4r/identities/i4r_b909931e3840c4.json",
+        "identity_sha256": "ad700dea42c58fae0a7dffcc01eb374ba0bd3e338f220463b4cd6b4f86550552"
+      },
+      "sample_years": [
+        2021
+      ],
+      "sample_size": 5,
+      "disclosure": {
+        "earliest_supported_public_by": "2020-08-05",
+        "first_ever_disclosure_proven": false,
+        "evidence_ids": [
+          "spamann2020_ssrn",
+          "spamann2020_full"
+        ],
+        "caveat": "July2020 Harvard issue may predate August5 posting; exact first day unresolved.2022 published comment/reply and2025 I4R paper do not reset exposure."
+      },
+      "scope_supported_before_sample_year": "Temperature effect on asylum merits decisions; original weather matching and case-outcome construction compromised.",
+      "unaffected_or_surviving_claims": "General climate or decision-making background not relying on the claimed result.",
+      "exclude_from_baseline_correction_scope": "Do not backdate2022 author defense to2021. Expanded1990\u20132019 sample and criminal-sentencing analysis are separate reanalyses, though already in2020 source.",
+      "atomic_claims": [
+        {
+          "claim_id": "dp_227_temperature_asylum_decisions_v1",
+          "assessment_id": "dp_227_error",
+          "original_claim": "A10\u00b0F case-day temperature increase reduces favorable asylum decisions by6.55% (about1.1 percentage points).",
+          "corrected_interpretation": "Location/time repair reduces the magnitude about one-third. Further pollution-data reconstruction and restriction to judicial merits decisions yield about0.4 percentage-point reduction, SE0.4; this does not establish zero effect.",
+          "assessment_class": "data_coding_error_plus_reanalysis",
+          "centrality": "central",
+          "evidence_ids": [
+            "spamann2020_full",
+            "spamann2020_ssrn",
+            "dp_227"
+          ],
+          "public_before_sample_year": true,
+          "caveat": "Two-thirds attenuation is not attributable only to the weather code fix.2022 authors defend similar effects under revised samples; defense unavailable to most2021 citations."
+        }
+      ]
+    },
+    {
+      "assessment_id": "dp_292_error",
+      "source_id": "dp_292",
+      "original": {
+        "article_id": "i4r_55d334eaeb4010",
+        "doi": "10.1257/aer.20191277",
+        "title": "The Effect of High-Tech Clusters on the Productivity of Top Inventors",
+        "openalex_id": "https://openalex.org/W2972802264",
+        "identity_check": "DOI and title matched cached identity record, queue and report target/reference; original full text not independently reread in full",
+        "identity_cache_path": "private-data/i4r/identities/i4r_55d334eaeb4010.json",
+        "identity_sha256": "04c15934a9e9ea518d1bb594939f25f91fce39f4b7e227b8847243cc9af9250d"
+      },
+      "sample_years": [
+        2025
+      ],
+      "sample_size": 5,
+      "disclosure": {
+        "earliest_supported_public_by": "2024-01-22",
+        "first_ever_disclosure_proven": false,
+        "evidence_ids": [
+          "wiebe2024_blog"
+        ],
+        "caveat": "Blog directly verifies both errors byJanuary22,2024. A November2023 manuscript exists but historical public availability is unresolved;2024 is a public-by year, not proof it is the first year. Therefore the nominal first-post-year2025 sample may miss an earlier first-post-year."
+      },
+      "scope_supported_before_sample_year": "Absent time-zero interaction and cross-city first differences undermine two causal-support analyses.",
+      "unaffected_or_surviving_claims": "Positive baseline association between cluster size and inventor patent output.",
+      "exclude_from_baseline_correction_scope": "Additional2026 appendix issues, revised mover-event design, patent-quality transformation, extensive-margin interpretation and other figures are not all dated by the2024 blog.",
+      "atomic_claims": [
+        {
+          "claim_id": "dp_292_iv_cluster_productivity_v1",
+          "assessment_id": "dp_292_error",
+          "original_claim": "IV evidence establishes a causal positive effect of cluster size on inventor productivity.",
+          "corrected_interpretation": "Correcting within-city instrument differences weakens first-stage relevance and substantially increases uncertainty. Corrected point estimates have mixed signs, with some larger positive values; not evidence of no agglomeration effect.",
+          "assessment_class": "coding_error",
+          "centrality": "causal support",
+          "evidence_ids": [
+            "wiebe2024_blog",
+            "dp_292"
+          ],
+          "public_before_sample_year": true,
+          "reported_quantitative_contrast": {
+            "reproduced_first_stage_f_range": [
+              22.33,
+              39.16
+            ],
+            "corrected_f_range": [
+              4.45,
+              7.06
+            ],
+            "original_col6": 0.0498,
+            "corrected_col6": 0.1376,
+            "corrected_col6_se": 0.2451
+          },
+          "caveat": "Numerical values are from2026 Table1 and not independently verified as the exact2024 numeric version; only qualitative error and consequence dated by blog."
+        },
+        {
+          "claim_id": "dp_292_time_zero_event_jump_v1",
+          "assessment_id": "dp_292_error",
+          "original_claim": "Moving into a larger cluster produces an immediate patenting jump supporting causal agglomeration.",
+          "corrected_interpretation": "The event-year coefficient used an uninteracted variable; correct interaction eliminates the special time-zero jump.",
+          "assessment_class": "coding_error",
+          "centrality": "causal support",
+          "evidence_ids": [
+            "wiebe2024_blog",
+            "dp_292"
+          ],
+          "public_before_sample_year": true,
+          "caveat": "Distinguish repairing this interaction from later replacing the event-study design."
+        }
+      ]
+    },
+    {
+      "assessment_id": "dp_294_error",
+      "source_id": "dp_294",
+      "original": {
+        "article_id": "i4r_f45e09f5bc283f",
+        "doi": "10.1257/app.5.2.200",
+        "title": "Development Effects of Electrification: Evidence from the Topographic Placement of Hydropower Plants in Brazil",
+        "openalex_id": "https://openalex.org/W2119604806",
+        "identity_check": "DOI and title matched cached identity record, queue and report target/reference; original full text not independently reread in full",
+        "identity_cache_path": "private-data/i4r/identities/i4r_f45e09f5bc283f.json",
+        "identity_sha256": "dfa0f58d760895b5ff424af2582d657b682b69c691869598cb7a8bc9c9253993"
+      },
+      "sample_years": [
+        2022
+      ],
+      "sample_size": 5,
+      "disclosure": {
+        "earliest_supported_public_by": "2021-12-10",
+        "first_ever_disclosure_proven": false,
+        "evidence_ids": [
+          "bensch2021_ssrn",
+          "lipscomb2021_reply"
+        ],
+        "caveat": "Verified SSRN public-by date; author corrigendum datedSeptember15,2021 but public posting day unknown. Earliest-year ambiguity remains possible, not assumed."
+      },
+      "scope_supported_before_sample_year": "Inconsistent Amazon definitions in instrument construction and controls compromise the preferred IV specification.",
+      "unaffected_or_surviving_claims": "No demonstrated universal null for electrification or all alternative specifications; author replacement specification retains positive HDI evidence.",
+      "exclude_from_baseline_correction_scope": "HDI-definition harmonization and population-weight aggregation errors documented in2026 were not established public by2021. Repeated simulation seeds are robustness/reproducibility issues, distinct from mismatch correction.",
+      "atomic_claims": [
+        {
+          "claim_id": "dp_294_hdi_amazon_iv_v1",
+          "assessment_id": "dp_294_error",
+          "original_claim": "The preferred IV specification supports a positive causal effect of electrification on hdi.",
+          "corrected_interpretation": "Using consistent Amazon definitions with the original preferred controls lowers first-stage F24.6 to2.05,0.05,or2.92. Original preferred IV precision is undermined. Authors recover strength by changing controls; that is a replacement specification.",
+          "assessment_class": "coding_definition_error",
+          "centrality": "central",
+          "evidence_ids": [
+            "bensch2021_ssrn",
+            "lipscomb2021_reply"
+          ],
+          "public_before_sample_year": true,
+          "reported_quantitative_contrast": {
+            "preferred_original_first_stage_f": 24.6,
+            "consistent_amazon_first_stage_f": [
+              2.05,
+              0.05,
+              2.92
+            ]
+          },
+          "caveat": "Do not import later HDI attenuation.2021 author replacement model approximately doubles HDI estimate(.11 to.20) while reducing housing estimate(8.81 to4.21); no uniform downward correction."
+        },
+        {
+          "claim_id": "dp_294_housing_values_amazon_iv_v1",
+          "assessment_id": "dp_294_error",
+          "original_claim": "The preferred IV specification supports a positive causal effect of electrification on housing values.",
+          "corrected_interpretation": "Using consistent Amazon definitions with the original preferred controls lowers first-stage F24.6 to2.05,0.05,or2.92. Original preferred IV precision is undermined. Authors recover strength by changing controls; that is a replacement specification.",
+          "assessment_class": "coding_definition_error",
+          "centrality": "central",
+          "evidence_ids": [
+            "bensch2021_ssrn",
+            "lipscomb2021_reply"
+          ],
+          "public_before_sample_year": true,
+          "reported_quantitative_contrast": {
+            "preferred_original_first_stage_f": 24.6,
+            "consistent_amazon_first_stage_f": [
+              2.05,
+              0.05,
+              2.92
+            ]
+          },
+          "caveat": "Do not import later HDI attenuation.2021 author replacement model approximately doubles HDI estimate(.11 to.20) while reducing housing estimate(8.81 to4.21); no uniform downward correction."
+        }
+      ]
+    },
+    {
+      "assessment_id": "report_5437ba586f46_error",
+      "source_id": "report_5437ba586f46",
+      "original": {
+        "article_id": "i4r_0d99e2b3dcaee6",
+        "doi": "10.1257/aer.20211094",
+        "title": "Religious Festivals and Economic Development: Evidence from the Timing of Mexican Saint Day Festivals",
+        "openalex_id": "https://openalex.org/W4298012902",
+        "identity_check": "DOI and title matched cached identity record, queue and report target/reference; original full text not independently reread in full",
+        "identity_cache_path": "private-data/i4r/identities/i4r_0d99e2b3dcaee6.json",
+        "identity_sha256": "a1499082d1319757cf7a23e143e4edbcdac5a06908da3e4edb6a0212d4a59003"
+      },
+      "sample_years": [
+        2025
+      ],
+      "sample_size": 5,
+      "disclosure": {
+        "earliest_supported_public_by": "2024-05",
+        "first_ever_disclosure_proven": false,
+        "evidence_ids": [
+          "dp_124",
+          "festivals2024"
+        ],
+        "caveat": "May2024 I4R aggregate report identifies both coding errors and income consequences. Standalone report datedMarch25 does not itself verify earlier public availability.2026 author corrigendum is later confirmation."
+      },
+      "scope_supported_before_sample_year": "Magnitude of long-run household-income loss from agriculturally coinciding festivals.",
+      "unaffected_or_surviving_claims": "Negative corrected income direction and significance under original Conley inference remain. Generic cultural-institution relationships are not automatically affected.",
+      "exclude_from_baseline_correction_scope": "Later author-corrigendum development-index contrast cannot be assumed a dated2024 disclosure from sources inspected here; data-source/saints choices and robust-vs-Conley SE changes are separate analyses.",
+      "atomic_claims": [
+        {
+          "claim_id": "report_5437ba586f46_festival_income_magnitude_v1",
+          "assessment_id": "report_5437ba586f46_error",
+          "original_claim": "Agriculturally coinciding patron-saint festivals lower long-run income by roughly19% (coefficient-.206).",
+          "corrected_interpretation": "Remove missing income sentinels from municipality means and correct eight cross-year festival/harvest overlaps: coefficient-.134 (about12.5% decrease), still significant using original Conley SE.",
+          "assessment_class": "coding_error",
+          "centrality": "central magnitude",
+          "evidence_ids": [
+            "dp_124",
+            "festivals2024"
+          ],
+          "public_before_sample_year": true,
+          "reported_quantitative_contrast": {
+            "original": -0.206,
+            "income_sentinel_only": -0.161,
+            "both_corrections": -0.134,
+            "conley_se": 0.059,
+            "conley_p": 0.023,
+            "robust_se": 0.071,
+            "robust_p": 0.061
+          },
+          "caveat": "Claim that coding repair makes effect insignificant depends on also replacing Conley with robust SE. The report calls reduction about30%; precise coefficient magnitude reduction is35%. Report Table1 note and narrative identify original table inconsistently; use numerical contrast rather than unverified table label."
+        }
+      ]
+    }
+  ],
+  "parent_verification": "Checked PDF tables/passages for DP021,DP049,DP092,DP095/096,DP108 and festival report; source hashes verified; remaining scope is proposed evidence-backed review, not a rerun of original research."
+}

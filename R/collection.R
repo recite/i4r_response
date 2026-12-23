@@ -42,11 +42,11 @@ sample_comparison_pool <- function(journal_id, year, kind, budget, fetch = FALSE
 
 work_to_article <- function(work) {
   doi <- normalize_doi(work$doi %||% "")
-  journal <- work$primary_location$source %||% list()
+  source_record <- work$primary_location$source %||% list()
   tibble::tibble(
     article_id = if (nzchar(doi)) make_paper_id(doi) else paste0("work_", basename(work$id)),
     title = work$title %||% "", doi = doi, openalex_id = work$id,
-    journal = journal$display_name %||% "", journal_id = journal$id %||% "",
+    journal = source_record$display_name %||% "", journal_id = source_record$id %||% "",
     publication_date = "", publication_year = "", indexed_publication_date = work$publication_date %||% "",
     indexed_publication_year = as.character(work$publication_year), publication_date_source = "", type = work$type,
     abstract = "", identity_verified = "yes",
@@ -84,8 +84,15 @@ collect_pools <- function(budget, fetch = FALSE) {
   missing <- setdiff(articles$doi[nzchar(articles$doi)], publisher$doi[publisher$crossref_status == "complete"])
   if (length(missing)) publisher <- upsert_records(publisher, lookup_crossref(missing, fetch), "doi")
   write_table(publisher, file.path(source_dir, "comparison_metadata.csv"))
+  screened <- screen_candidates(articles, publisher, inputs$flora_candidates)
+  write_table(screened$articles, file.path(source_dir, "comparison_articles.csv"))
+  write_table(screened$exclusions, file.path(source_dir, "comparison_exclusions.csv"))
+  write_metadata_receipts()
+}
+
+screen_candidates <- function(articles, publisher, flora) {
   known <- unique(c(
-    normalize_doi(inputs$flora_candidates$doi_o), normalize_doi(inputs$flora_candidates$doi_r),
+    normalize_doi(flora$doi_o), normalize_doi(flora$doi_r),
     read_source(file.path(i4r_dir, "articles.csv"))$doi
   ))
   known <- known[nzchar(known)]
@@ -121,9 +128,7 @@ collect_pools <- function(budget, fetch = FALSE) {
     articles$publication_year[i] <- substr(articles$publication_date[i], 1, 4)
     articles$publication_date_source[i] <- dplyr::coalesce(date$crossref_record_url, "")
   }
-  write_table(articles, file.path(source_dir, "comparison_articles.csv"))
-  write_table(dplyr::bind_rows(exclusions), file.path(source_dir, "comparison_exclusions.csv"))
-  write_metadata_receipts()
+  list(articles = articles, exclusions = dplyr::bind_rows(exclusions))
 }
 
 parse_year_counts <- function(payload, last_year = last_citation_year) {

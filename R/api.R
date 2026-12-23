@@ -75,14 +75,18 @@ save_budget <- function(budget) {
     allowed_paid_usd = budget$limit, provider_reported_prepaid_debit = budget$paid,
     unreconciled_paid_reservations = budget$unreconciled, pending_paid_reservation = budget$pending,
     daily_usage_increase = budget$daily_used - budget$initial_daily_used,
-    qualification = "Account-level changes; interrupted reservations consume the cap and are not verified charges."
+    qualification = "Account-level changes; unconfirmed reservations consume the cap and are not verified charges."
   ), budget$path)
 }
 
 settle_budget <- function(budget) {
   current <- budget$account()
-  budget$paid <- budget$prior_paid + max(0, budget$initial_balance - current$prepaid_remaining_usd)
-  budget$free <- current$daily_remaining_usd
+  # Delayed balance updates cannot release reservations or replenish the free allowance.
+  reserved <- budget$paid + budget$unreconciled + budget$pending
+  reported <- budget$prior_paid + max(0, budget$initial_balance - current$prepaid_remaining_usd)
+  budget$paid <- max(budget$paid, reported)
+  budget$unreconciled <- max(0, reserved - budget$paid)
+  budget$free <- min(budget$free, current$daily_remaining_usd)
   budget$daily_used <- current$daily_used_usd
   budget$pending <- 0
   budget$requests <- 0L

@@ -1,30 +1,137 @@
 article_id,reason,evidence,evidence_url
 paper_01c16cd39f0c0f74,book_review,Review of Brief psychotherapies: Principles and practices.,https://doi.org/10.1037/a0019789
+paper_021a1a8924a87b63,nonresearch_title,Books and CD-Roms Received,https://doi.org/10.1017/s0962728600023435
 paper_0420ad9f214bf039,book_review,Review of Leadership and isolation.,https://doi.org/10.1037/h0052821
+paper_066a5f7d7fb92f3d,nonresearch_title,REC volume 32 issue 3 Cover and Back matter,https://doi.org/10.1017/s095834402000018x
+paper_0684246989e055b8,nonresearch_title,Reviews,https://doi.org/10.1080/09515080500355285
+paper_08b85e8cba0c7bc8,nonresearch_title,APS volume 30 issue 2 Cover and Front matter,https://doi.org/10.1017/s014271640909016x
+paper_0df643702bec485f,nonresearch_title,Editor's Note,https://doi.org/10.1002/hrm.10050
+paper_10f255cbd08ce748,nonresearch_title,SLA volume 18 issue 4 Cover and Front matter,https://doi.org/10.1017/s0272263100015333
+paper_13e1825e32af2c0f,nonresearch_title,APS volume 30 issue 4 Cover and Back matter,https://doi.org/10.1017/s0142716409990142
+paper_149748a908d5a35f,nonresearch_title,REVIEWS,https://doi.org/10.1515/iral.1994.32.1.87
+paper_155b5124723bdd64,nonresearch_title,SLA volume 18 issue 1 Cover and Back matter,https://doi.org/10.1017/s0272263100014650
+paper_17a40934ed1b6d83,nonresearch_title,PSR volume 83 issue 2 Back matter,https://doi.org/10.1017/s0003055400083271
+paper_18efd65af1d71dd7,nonresearch_title,4th European Symposium,https://doi.org/10.1027/0227-5910.16.2.90a
 paper_1a4574a43f96ff21,book_review,Review of Creativity and reason in cognitive development.,https://doi.org/10.1037/1931-3896.2.3.182
+paper_20c823b899b2f39f,nonresearch_title,AWF volume 10 issue 4 Cover and Back matter,https://doi.org/10.1017/s0962728600032826
+paper_2142f7fabb0d0499,nonresearch_title,Editor’s Comments,https://doi.org/10.2307/3250918
+paper_21e13297b855ceb0,nonresearch_title,Editor's Note,https://doi.org/10.1177/0091552108315607
+paper_2406aeaca6baf383,nonresearch_title,In This Issue,https://doi.org/10.1162/089892998562933
+paper_2571dc7ea5e73e1d,nonresearch_title,In This Issue,https://doi.org/10.1111/j.1467-8624.2009.01354.x
 paper_2714f2512741de90,book_review,Review of Vega Moreno (2007): Creativity and Convention: The pragmatics of everyday figurative speech,https://doi.org/10.1075/arcl.7.16ota
 paper_2857ebbdf18af58d,book_review,Review of The story of the Springfield Plan.,https://doi.org/10.1037/h0050988
+paper_2865faf1f322e77a,nonresearch_title,Reviews,https://doi.org/10.1080/07421656.2005.10129515
+paper_2bab09c976c32ddc,nonresearch_title,JCL volume 15 issue 1 Cover and Back matter,https://doi.org/10.1017/s0305000900012010
 paper_3102a667975fc207,errata_notice,Errata,https://doi.org/10.1111/1467-9280.00365
 paper_31c6fc3ea05e07cb,book_review,Review of The governing of men.,https://doi.org/10.1037/h0051644
+paper_32959a87ac9d5bfc,nonresearch_title,Reviews,https://doi.org/10.1080/09515080500264305
 paper_32f24fb95138fe65,book_review,Review of Directed Thinking.,https://doi.org/10.1037/h0049485
+paper_33b2af82a65ef813,nonresearch_title,REC volume 32 issue 3 Cover and Front matter,https://doi.org/10.1017/s0958344020000178
 paper_37a7bcb92211fbda,book_review,Review of Personality: A Systematic Theoretical and Factual Study.,https://doi.org/10.1037/h0052741
+paper_37ee0a85e5c22ce8,nonresearch_title,News in brief about the gaming world,https://doi.org/10.1089/glre.2017.2111
+paper_3ad996cc3542ef61,nonresearch_title,BJP volume 142 issue 6 Cover and Front matter,https://doi.org/10.1192/s0007125000116423
 paper_3c7b27a9f63fa262,book_review,Review of Our inner conflicts.,https://doi.org/10.1037/h0050488
+paper_3fb8d8c227568056,nonresearch_title,APS volume 30 issue 3 Cover and Front matter,https://doi.org/10.1017/s0142716409090274
+paper_40fe997a64028571,nonresearch_title,AWF volume 10 issue S1 Cover and Front matter,https://doi.org/10.1017/s0962728600032991
+paper_4a9ffc7bfbc8ec91,nonresearch_title,PSR volume 94 issue 3 Cover and Front matter,https://doi.org/10.1017/s0003055400222016
+paper_4d267ef4e83472bd,nonresearch_title,Editor's Note,https://doi.org/10.1002/j.1545-7249.1987.tb00911.x
+paper_4f58bfbafad520d5,nonresearch_title,Buchbesprechungen / Book Reviews,https://doi.org/10.1024/1010-0652.21.2.181
+paper_519bfb07c8485f05,nonresearch_title,DPP volume 23 issue 1 Cover and Front matter,https://doi.org/10.1017/s0954579410000854
+paper_5219e38f7d233562,nonresearch_title,Buchbesprechungen / Book Reviews,https://doi.org/10.1024/1010-0652.21.2.183
+paper_524517db39c9a1d0,nonresearch_title,New Products,https://doi.org/10.1126/science.349.6245.333-a
+paper_52fa3da1abe22a9b,nonresearch_title,APS volume 14 issue 3 Front matter,https://doi.org/10.1017/s014271640001078x
+paper_5b4275a9e3112c20,nonresearch_title,SLA volume 18 issue 3 Cover and Back matter,https://doi.org/10.1017/s0272263100015023
 paper_5bebf138869b02e5,book_review,Review of The social systems of American ethnic groups.,https://doi.org/10.1037/h0051379
+paper_5f95f3d6b07709c7,nonresearch_title,News,https://doi.org/10.1111/j.1365-2648.1987.tb03057.x
+paper_5fae4854ab54b3b2,nonresearch_title,REVIEWS,https://doi.org/10.1515/iral.1994.32.4.335
+paper_64cf9395030b87ce,nonresearch_title,APS volume 30 issue 1 Cover and Front matter,https://doi.org/10.1017/s0142716409090961
+paper_6668cdb8a2cbbeaa,nonresearch_title,APS volume 14 issue 4 Cover and Front matter,https://doi.org/10.1017/s0142716400010675
+paper_66ddd008f8d6a3ec,nonresearch_title,News,https://doi.org/10.1111/j.1365-2648.1987.tb03494.x
 paper_6852e9407f7ece57,book_review,Review of Independents: A guide for the creative spirit.,https://doi.org/10.1037/1931-3896.2.3.186
+paper_68ff4918204805ed,nonresearch_title,In This Issue,https://doi.org/10.1073/iti5211108
 paper_69a305e7e51f89ea,errata_notice,ERRATA,https://doi.org/10.1901/jeab.1970.14-320a
+paper_6a6c53b199f9cb4c,nonresearch_title,SLA volume 18 issue 1 Cover and Front matter,https://doi.org/10.1017/s0272263100014649
+paper_6ba637c9a78d1675,nonresearch_title,SLA volume 18 issue 3 Cover and Front matter,https://doi.org/10.1017/s0272263100015011
+paper_6bcf476c696890b8,nonresearch_title,REVIEWS,https://doi.org/10.1515/iral.1994.32.2.167
+paper_6c0239c570198905,nonresearch_title,New Products,https://doi.org/10.1126/science.314.5806.1796
+paper_6c0ef2bb23c6aabb,nonresearch_title,BIL volume 18 issue 1 Cover and Back matter,https://doi.org/10.1017/s1366728914000819
+paper_70c5a21adcde0541,nonresearch_title,BEC volume 30 issue 3 Cover and Front matter,https://doi.org/10.1017/bec.2013.20
 paper_70da4ad0e70bff4f,book_review,Review of Musical creativity: Multidisciplinary research in theory and practice.,https://doi.org/10.1037/1931-3896.2.3.181
 paper_712931c3ccea459f,book_review,Review of Personality and psychotherapy.,https://doi.org/10.1037/h0050334
+paper_72268a4ab2a80470,nonresearch_title,News in Brief,https://doi.org/10.1016/s0140-6736(05)72582-4
 paper_7271b52c78080c72,book_review,"Review of González, Mackenzie & González Álvarez (): Current Trends in Contrastive Linguistics: Functional and Cognitive Perspectives",https://doi.org/10.1075/arcl.7.14dir
+paper_72ee5fcd21bf6ca3,nonresearch_title,REC volume 32 issue 2 Cover and Front matter,https://doi.org/10.1017/s0958344020000075
+paper_733934d83ecaa9f0,nonresearch_title,In This Issue,https://doi.org/10.1002/art.39393
+paper_762136300c3e1ea4,nonresearch_title,Quarterly Author Index,https://doi.org/10.1126/science.286.5449.1
 paper_7c6de26c50c42eb9,book_review,Review of The threshold of the abnormal: A basic survey of psychopathology.,https://doi.org/10.1037/h0051829
+paper_7d2c114094dd2590,nonresearch_title,BIL volume 19 issue 5 Cover and Front matter,https://doi.org/10.1017/s1366728916001048
+paper_7ded95b5b9a4b819,nonresearch_title,SLA volume 40 issue 2 Cover and Back matter,https://doi.org/10.1017/s0272263118000207
 paper_7ec89c09d31e368f,book_review,Review of Write to the top! How to become a prolific academic.,https://doi.org/10.1037/1931-3896.2.3.185
+paper_7ece2c84868b1a7f,nonresearch_title,EPI volume 10 issue 2 Cover and Back matter,https://doi.org/10.1017/epi.2013.20
+paper_803533c2556c65a2,nonresearch_title,SLA volume 40 issue 1 Cover and Front matter,https://doi.org/10.1017/s0272263118000098
+paper_82976b65f78d09c6,nonresearch_title,SLA volume 41 issue 4 Cover and Front matter,https://doi.org/10.1017/s0272263119000512
+paper_82ecf218fb34b000,nonresearch_title,EPI volume 10 issue 3 Cover and Front matter,https://doi.org/10.1017/epi.2013.28
+paper_83d9f70af763d1a2,nonresearch_title,New Products,https://doi.org/10.1126/science.348.6233.461-a
+paper_84fe8e68f764d540,nonresearch_title,Editor’s Comments,https://doi.org/10.2307/41703474
+paper_857ef17adf881f42,nonresearch_title,Editor's Comments: Parting Thoughts on My Term of Office as EIC of MISQ (2008-2012),https://doi.org/10.2307/41703495
+paper_86bc126b9bf5380e,nonresearch_title,JCL volume 15 issue 1 Cover and Front matter,https://doi.org/10.1017/s0305000900012009
+paper_8762f65285421b9a,nonresearch_title,BEC volume 30 issue 4 Cover and Front matter,https://doi.org/10.1017/bec.2013.27
 paper_87c289081dd090dd,book_review,"Review of Social psychology, an integrative interpretation.",https://doi.org/10.1037/h0050121
 paper_8ac649511e8c5bfd,book_review,Review of Freudianism and the literary mind.,https://doi.org/10.1037/h0052222
+paper_8b870b8132289491,nonresearch_title,Reviews,https://doi.org/10.1080/07421656.2005.10129465
+paper_8bbd0cd5618e5ab2,nonresearch_title,Editor’s Introduction,https://doi.org/10.1007/s11109-015-9300-1
+paper_8e0ff96c841aa20a,nonresearch_title,DPP volume 23 issue 4 Cover and Front matter,https://doi.org/10.1017/s0954579411000563
+paper_93dc21f1cf4ce126,nonresearch_title,In This Issue,https://doi.org/10.1162/089892998562825
+paper_991d566a54bc4020,nonresearch_title,Reviews,https://doi.org/10.1080/09515080500230090
+paper_9c1ff4689cf1adf0,nonresearch_title,Buchbesprechungen / Book Reviews,https://doi.org/10.1024/1010-0652.21.2.185
+paper_9c335dcaa6cd9ef2,nonresearch_title,Oral Abstracts,https://doi.org/10.1002/pon.2077
+paper_9c983a4124355779,nonresearch_title,EPI volume 10 issue 1 Cover and Back matter,https://doi.org/10.1017/epi.2013.9
+paper_9dfbac482cf6b679,nonresearch_title,PSR volume 88 issue 4 Cover and Back matter,https://doi.org/10.1017/s000305540009448x
 paper_9ecd03f3d38894a0,book_review,Review of Picasso's Guernica: The genesis of a painting.,https://doi.org/10.1037/1931-3896.2.3.179
+paper_a22c99e6f5b09c63,nonresearch_title,DPP volume 23 issue 1 Cover and Back matter,https://doi.org/10.1017/s0954579410000866
+paper_a4b46d69e58a16a2,nonresearch_title,Editor's Note: Farewell,https://doi.org/10.1002/jaba.95
+paper_a7fcf6b0c51dc9e2,nonresearch_title,APS volume 14 issue 1 Front matter,https://doi.org/10.1017/s0142716400010110
+paper_a95d7a3a82690fb3,nonresearch_title,JCL volume 15 issue 3 Cover and Back matter,https://doi.org/10.1017/s0305000900012496
+paper_abeb33654c5af030,nonresearch_title,In This Issue,https://doi.org/10.1162/089892998563040
+paper_ac1a5b66f6394b03,nonresearch_title,SLA volume 40 issue 4 Cover and Front matter,https://doi.org/10.1017/s0272263118000293
+paper_ad6707f52ace5287,nonresearch_title,SLA volume 41 issue 3 Cover and Back matter,https://doi.org/10.1017/s0272263119000469
+paper_b00ef9b7b76f9b0a,nonresearch_title,APS volume 30 issue 4 Cover and Front matter,https://doi.org/10.1017/s0142716409990130
+paper_b2668ce470e6fb98,nonresearch_title,In This Issue,https://doi.org/10.1002/j.1545-7249.1987.tb00944.x
+paper_b39811c76d66672e,nonresearch_title,In This Issue,https://doi.org/10.1176/appi.ajp.160.11.a50
+paper_b91863c906aa0d0b,nonresearch_title,PSR volume 83 issue 3 Back matter,https://doi.org/10.1017/s0003055400085932
+paper_bb50507175822a04,nonresearch_title,SLA volume 41 issue 1 Cover and Front matter,https://doi.org/10.1017/s0272263119000135
+paper_bc2d19b0cb603358,nonresearch_title,BEC volume 30 issue 1 Cover and Back matter,https://doi.org/10.1017/bec.2013.12
 paper_c3859a9bcc36b5eb,errata_notice,"Errata: An Ecology of Agency Arrangements: Mortality of Savings and Loan Associations, 1960-1987",https://doi.org/10.2307/2393489
+paper_c57263cacbed75c9,nonresearch_title,News in brief about the gaming world,https://doi.org/10.1089/glre.2017.2121
 paper_c61973bf6ecfe17f,book_review,Review of The meaning of evolution. A study of the history of life and of its significance for man.,https://doi.org/10.1037/h0050598
+paper_c78562c6a047e74d,nonresearch_title,Editor's Notes,https://doi.org/10.1017/s0003055400220054
 paper_c841bfd17880f212,errata_notice,Errata,https://doi.org/10.5465/256276
+paper_c8f7be3cac661f96,nonresearch_title,PSR volume 94 issue 1 Cover and Back matter,https://doi.org/10.1017/s0003055400220042
 paper_ce813444751474cd,book_review,Review of Psychology of intelligence.,https://doi.org/10.1037/h0052373
+paper_cf886614e3920cee,nonresearch_title,In This Issue,https://doi.org/10.1111/j.1467-8624.2012.01833.x
+paper_d655423bbb485999,nonresearch_title,SLA volume 41 issue 4 Cover and Back matter,https://doi.org/10.1017/s0272263119000524
+paper_d7526b743711ae41,nonresearch_title,Editor’s Comments,https://doi.org/10.2307/3250954
+paper_df4e1db5d246f457,nonresearch_title,News,https://doi.org/10.1111/j.1365-2648.1987.tb01311.x
+paper_e0c9577c5e8ab8b5,nonresearch_title,APS volume 30 issue 2 Cover and Back matter,https://doi.org/10.1017/s0142716409090171
 paper_e1ac2b4cef8cd404,errata_notice,Errata,https://doi.org/10.1377/hlthaff.2012.0415
+paper_e2fd2dbe0e328458,nonresearch_title,EPI volume 10 issue 2 Cover and Front matter,https://doi.org/10.1017/epi.2013.19
+paper_e7d04e7097fba163,nonresearch_title,REC volume 32 issue 2 Cover and Back matter,https://doi.org/10.1017/s0958344020000087
+paper_e7e70b9f55ea13a1,nonresearch_title,New Products,https://doi.org/10.1126/science.330.6006.990-a
+paper_e903c2ef8ec1e936,nonresearch_title,DPP volume 23 issue 3 Cover and Front matter,https://doi.org/10.1017/s0954579411000423
 paper_e97920a8052d07ce,book_review,Review of Experiments on Mass Communication.,https://doi.org/10.1037/h0052620
+paper_eb817b75d1869eb6,nonresearch_title,In This Issue,https://doi.org/10.1073/iti4115112
+paper_ebe5b59c8d529b5a,nonresearch_title,BEC volume 30 issue 2 Cover and Front matter,https://doi.org/10.1017/bec.2013.13
 paper_ed3c2b2377495eb8,book_review,Review of Human nature and enduring peace.,https://doi.org/10.1037/h0050714
 paper_ed9b726f484db374,book_review,Review of Pier (2004): The Dynamics of Narrative Form. Studies in Anglo-American Narratology,https://doi.org/10.1075/arcl.7.15gue
+paper_ee076b3432828868,nonresearch_title,Editor's Note,https://doi.org/10.1002/hrm.10040
+paper_ee669ed8ff5ce800,nonresearch_title,Editor's Comment,https://doi.org/10.1177/000312240406900101
+paper_ee78eef1cc1ffa46,nonresearch_title,In This Issue,https://doi.org/10.1111/j.1467-8624.2009.01335.x
+paper_efe7d00fb36da345,nonresearch_title,APS volume 14 issue 2 Front matter,https://doi.org/10.1017/s0142716400009516
+paper_f189317b71c2428f,nonresearch_title,PSR volume 83 issue 4 Front matter,https://doi.org/10.1017/s0003055400088055
+paper_f5f4a931863ce032,nonresearch_title,EPI volume 10 issue 1 Cover and Front matter,https://doi.org/10.1017/epi.2013.8
+paper_f7e410292c29abf7,nonresearch_title,Editor's Note,https://doi.org/10.1177/0091552108319697
+paper_fa2f9abd417802e2,nonresearch_title,NEW PRODUCTS,https://doi.org/10.1126/science.286.5438.320
+paper_fcb8f543a5f5b45f,nonresearch_title,Editor’s Comments,https://doi.org/10.2307/3250925
+paper_fd5eafb98596b8fc,nonresearch_title,SLA volume 40 issue 1 Cover and Back matter,https://doi.org/10.1017/s0272263118000104
+paper_fe558cf0b8f4d909,nonresearch_title,Editor’s Comments,https://doi.org/10.2307/41410402
+paper_ffb8eb3ad84c6a7a,nonresearch_title,Editor's Note,https://doi.org/10.1177/0091552108325685

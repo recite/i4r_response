@@ -1,10 +1,10 @@
-source("scripts/00_config.R")
+source("R/config.R")
 for (module in c("data.R", "events.R", "api.R", "metadata.R", "collection.R", "sources.R")) {
   source(project_file("R", module))
 }
 args <- commandArgs(trailingOnly = TRUE)
 if (!length(args) || !args[1] %in% c("sources", "metadata", "pools", "histories")) {
-  stop("Usage: Rscript scripts/acquire.R sources|metadata|pools|histories [--fetch] [--max-paid-usd=0]")
+  stop("Usage: Rscript scripts/10_acquire.R sources|metadata|pools|histories [--fetch] [--max-paid-usd=0]")
 }
 fetch <- "--fetch" %in% args
 cap_arg <- grep("^--max-paid-usd=", args, value = TRUE)

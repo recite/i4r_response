@@ -3,8 +3,14 @@ testthat::test_that("the complete data reproduce the independently checked match
   results <- readRDS(file.path(derived_dir, "results.rds"))
   main <- results$estimates |>
     dplyr::filter(specification == "all_eligible", window == "three_year")
-  testthat::expect_equal(main$originals, c(138L, 144L, 282L))
-  testthat::expect_equal(main$estimate, c(2.994685990338, 3.280555555556, 0.285869565218), tolerance = 1e-8)
+  testthat::expect_equal(main$originals, c(398L, 361L, 759L))
+  testthat::expect_equal(main$estimate, c(2.538693467337, 1.997276084949, -0.541417382387), tolerance = 1e-8)
+  five <- results$estimates |>
+    dplyr::filter(specification == "all_eligible", window == "five_year")
+  testthat::expect_equal(five$originals, c(299L, 266L, 565L))
+  testthat::expect_equal(five$estimate, c(2.329319955407, 1.982769423559, -0.346550531848), tolerance = 1e-8)
+  excluded <- read_source(file.path(source_dir, "comparison_manual_exclusions.csv"))
+  testthat::expect_false(any(matched$matches$control_id %in% excluded$article_id))
   annual <- read_source(file.path(source_dir, "citations.csv"))
   annual$citations <- as.numeric(annual$citations)
   annual$year <- as.integer(annual$year)
@@ -24,7 +30,7 @@ testthat::test_that("the complete data reproduce the independently checked match
   direct <- selected$change[selected$article_id == case$article_id] -
     mean(selected$change[selected$article_id != case$article_id])
   testthat::expect_equal(direct, case$difference_in_changes, tolerance = 1e-10)
-  testthat::expect_equal(sum(matched$cases$window == "short"), 365L)
+  testthat::expect_equal(sum(matched$cases$window == "short"), 1068L)
 })
 
 testthat::test_that("equal-original weighting survives unequal numbers of reused controls", {
@@ -83,4 +89,19 @@ testthat::test_that("longer matching preserves the last-three-year outcome contr
   testthat::expect_equal(
     sort(unique(matched$paths$event_time[matched$paths$window == "five_year"])), c(-5:-1, 1:3)
   )
+})
+
+testthat::test_that("direct changes reproduce the overlap-weighted within-year differences", {
+  attempts <- readRDS(file.path(derived_dir, "attempts.rds"))
+  cells <- attempts$papers |>
+    dplyr::group_by(indexed_year, event_year) |>
+    dplyr::filter(dplyr::n_distinct(failed) == 2L) |>
+    dplyr::summarise(
+      papers = dplyr::n(), weight = sum(failed) * sum(1 - failed) / papers,
+      change = mean(post[failed == 1]) - mean(post[failed == 0]), .groups = "drop"
+    )
+  estimate <- subset(attempts$estimates, comparison == "Same two years" & period == "post")
+  testthat::expect_equal(estimate$papers, sum(cells$papers))
+  testthat::expect_equal(estimate$estimate, weighted.mean(cells$change, cells$weight), tolerance = 1e-9)
+  testthat::expect_false(any(grepl(" NA ", readLines(file.path(table_dir, "attempts.tex")), fixed = TRUE)))
 })

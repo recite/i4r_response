@@ -34,3 +34,13 @@ testthat::test_that("chronology is selected before outcome filtering", {
   pairs$outcome <- c("successful", "failed")
   testthat::expect_equal(select_first_report(pairs, metadata)$outcome, "mixed")
 })
+
+testthat::test_that("a journal name does not mask the source record used for its identifier", {
+  work <- list(
+    id = "https://openalex.org/W123", publication_year = 2012,
+    primary_location = list(source = list(display_name = "Example", id = "https://openalex.org/S42"))
+  )
+  row <- work_to_article(work)
+  testthat::expect_identical(row$journal, "Example")
+  testthat::expect_identical(row$journal_id, "https://openalex.org/S42")
+})

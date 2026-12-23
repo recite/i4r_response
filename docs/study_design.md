@@ -70,8 +70,8 @@ silent repair. Intervals condition on the chosen matches and source labels.
 Report baseline levels and log gaps, cases outside their candidate pool's range,
 annual paths, control reuse and report concentration. Use the two years preceding
 the matching window for a held-out pre-period change comparison where available.
-Sensitivities omit the largest report, later assessments in the outcome window,
-prior other assessments, or cases outside donor support. Those restrictions
+Sensitivities omit the largest report, later FLoRA replications in the outcome window,
+originals with earlier, same-year or undated reproductions or any I4R overlap, or cases outside donor support. Those restrictions
 change the population being estimated.
 
 A causal interpretation requires parallel counterfactual trends, no anticipation
@@ -79,9 +79,8 @@ and no differential coincident shocks. The current matching and pre-period
 diagnostics do not establish those assumptions. Citation counts do not establish
 agreement with, or reliance on, a challenged finding.
 
-The research note and its supplementary design specify the preferred full
-same-journal/year pools, dated control eligibility, cohort-specific event studies,
-and the distinction between implemented results and collection still required.
+The supplement compares matching histories on the same originals and tests
+larger candidate pools in a pilot.
 See [the note](../ms/main.pdf) and [design source](../ms/design.tex). Five-year
 matching was chosen from coverage counts after the three-year results were seen,
 before examining the longer-history estimates; this is an exploratory revision.
