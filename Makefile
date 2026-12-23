@@ -16,7 +16,7 @@ test: analysis
 	Rscript -e 'testthat::test_dir("tests/testthat", stop_on_failure = TRUE)'
 
 manuscript:
-	cd ms && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
+	cd ms && OSFONTDIR="/usr/share/texmf/fonts//:/usr/share/fonts//:$${OSFONTDIR}:" latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 paper: analysis
 	$(MAKE) manuscript
@@ -28,7 +28,7 @@ ci-docker:
 	docker run --rm -v "$(CURDIR):/project" -w /project \
 		-v r_renv_cache:/root/.cache/R/renv \
 		-e RENV_CONFIG_REPOS_OVERRIDE=https://packagemanager.posit.co/cran/latest \
-		rocker/r-ver:4.6.0 bash -c "apt-get update && apt-get install -y --no-install-recommends texlive-xetex texlive-latex-extra texlive-fonts-recommended tex-gyre fonts-texgyre-math libharfbuzz-dev libfribidi-dev libfontconfig1-dev latexmk && make restore check"
+		rocker/r-ver:4.6.0 bash -c "apt-get update && apt-get install -y --no-install-recommends texlive-xetex texlive-latex-extra texlive-fonts-recommended tex-gyre fonts-texgyre fonts-texgyre-math libharfbuzz-dev libfribidi-dev libfontconfig1-dev latexmk && make restore check"
 
 clean:
 	Rscript --vanilla -e 'unlink("data/derived", recursive = TRUE)'

@@ -48,6 +48,7 @@ checks in the standard `rocker/r-ver:4.6.0` image.
 | `scripts/06_synthetic.R` | Fit synthetic controls and check predictions in two unused years |
 | `scripts/07_figures.R` | Render the plots using `R/theme.R` |
 | `scripts/08_tables.R` | Write manuscript numbers and tables with knitr and kableExtra, then update results |
+| `scripts/09_expanded_attempts.R` | Rebuild the December registry comparison and within-report analysis |
 | `scripts/99_run_all.R` | Run the analysis stages in order |
 | `tabs/` | Generated LaTeX tables and manuscript numbers |
 | `tests/testthat/` | Numerical and data-integrity checks |
@@ -56,6 +57,7 @@ After `make analysis`, inspect the estimates and matches in R.
 
 ```r
 readRDS("data/derived/attempts.rds")$estimates
+readRDS("data/derived/expanded.rds")$estimates
 readRDS("data/derived/results.rds")$estimates
 head(readRDS("data/derived/matched_data.rds")$matches)
 ```

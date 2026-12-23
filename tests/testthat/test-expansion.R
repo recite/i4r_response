@@ -1,0 +1,11 @@
+testthat::test_that("expanded comparisons retain one row per original and reconcile the two snapshots", {
+  x <- readRDS(file.path(derived_dir, "expanded.rds"))
+  previous <- readRDS(file.path(derived_dir, "attempts.rds"))
+  testthat::expect_equal(anyDuplicated(x$papers$article_id), 0L)
+  testthat::expect_equal(nrow(x$papers), nrow(previous$papers) + nrow(x$entered) - nrow(x$exited))
+  testthat::expect_equal(nrow(x$papers), 658L)
+  testthat::expect_equal(sum(x$reports$weight), 1)
+  testthat::expect_true(all(x$reports$failures > 0 & x$reports$successes > 0))
+  testthat::expect_equal(sum(!x$registry$eligible$reuse), 212L)
+  testthat::expect_false(any(grepl(" NA ", readLines(file.path(table_dir, "expanded.tex")), fixed = TRUE)))
+})

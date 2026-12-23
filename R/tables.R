@@ -79,7 +79,7 @@ write_validation <- function(errors) {
   writeLines(as.character(tab), file.path(table_dir, "synthetic.tex"))
 }
 
-write_attempts <- function(attempts) {
+write_attempts <- function(attempts, name = "attempts") {
   rows <- attempts$estimates |>
     dplyr::mutate(
       interval = chartr("-", "−", sprintf("[%.2f, %.2f]", lower, upper)),
@@ -93,5 +93,5 @@ write_attempts <- function(attempts) {
     col.names = c("Comparison", "Papers", "Gap", "95% interval", "Gap", "95% interval")
   ) |>
     kableExtra::add_header_above(c(" " = 2, "Before the report" = 2, "Across the report" = 2))
-  writeLines(as.character(tab), file.path(table_dir, "attempts.tex"))
+  writeLines(as.character(tab), file.path(table_dir, paste0(name, ".tex")))
 }

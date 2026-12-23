@@ -29,6 +29,7 @@
 \setlength{\emergencystretch}{2em}
 \graphicspath{{../figs/}}
 \input{../tabs/macros.tex}
+\input{../tabs/expansion.tex}
 \title{Do citations respond to replication results?\thanks{Data and code: \url{https://github.com/recite/i4r_response}. The estimates are exploratory.}}
 \author{Gaurav Sood}
 \date{}
@@ -41,7 +42,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-\noindent Does a paper lose citations when an attempt to replicate its findings fails? Among \MainDifferenceN{} papers with a published replication, we compare changes in annual citations from the three years before the report to the three years after. Comparing failures with successes within the same original publication year and report year leaves \DateN{} papers. The difference in changes is \DateContrast{} citations per paper per year (95\% interval \DateInterval{}). A separate comparison that subtracts the change among peers from the same journal and publication year gives \MainDifferenceEstimate{} (\MainDifferenceInterval{}). Both estimates allow meaningful penalties and gains. Neither tells us whether subsequent authors relied on the challenged finding.
+\noindent Does a paper lose citations when an attempt to replicate its findings fails? Among \MainDifferenceN{} papers with a published replication, we compare changes in annual citations from the three years before the report to the three years after. Comparing failures with successes within the same indexed original publication year and report year leaves \DateN{} papers. The difference in changes is \DateContrast{} citations per paper per year (95\% interval \DateInterval{}). A separate comparison that subtracts the change among peers from the same journal and publication year gives \MainDifferenceEstimate{} (\MainDifferenceInterval{}). Both estimates allow meaningful penalties and gains. Updating the registry gives \ExpandedEstimate{} [\ExpandedLower{}, \ExpandedUpper{}] in the same comparison. Citation counts alone cannot tell us whether later authors relied on the challenged finding.
 \end{abstract}
 
 \section{Citation responses and scientific correction}
@@ -84,7 +85,7 @@ We can compare papers that received different replication results directly. For 
 \small
 \input{../tabs/attempts.tex}
 \par\smallskip\begin{minipage}{\linewidth}\footnotesize
-Gaps are failed minus successful, in annual citations per paper. The first comparison uses years $-5,-4$ versus $-2,-1$. The second uses $-3$ through $-1$ versus $+1$ through $+3$. Intervals cluster by connected report bundle. The last row holds both the original publication year and the report year fixed.
+Gaps are failed minus successful, in annual citations per paper. The first comparison uses years $-5,-4$ versus $-2,-1$. The second uses $-3$ through $-1$ versus $+1$ through $+3$. Intervals cluster by connected report bundle. The last row holds both the indexed original publication year and the report year fixed.
 \end{minipage}
 \end{table}
 
@@ -123,6 +124,24 @@ A held-out comparison also favors originals before the matching window. Using th
 For \EarlierIndex{} originals, OpenAlex dates at least one selected replication report earlier than the publisher year we used. Another \UnknownIndex{} lack an indexed report date. Among the \AgreeIndex{} originals for which all selected report years agree, the failed-minus-successful contrast is $\AgreeEstimate$ citations per year (95\% interval $\AgreeInterval$). Restricting the sample changes which papers contribute. Two papers with earlier indexed reports account for \PairShare\% of the failed group's net matched change. Removing just the two largest positive changes among those failures moves the contrast to \WithoutPair{}. We chose these papers after inspecting the data. Their influence helps explain why the estimate shifts when we restrict the dates, but it cannot establish which date readers first saw.
 
 Report concentration and control reuse also matter. The main sample has \ReportClusters{} connected report bundles, with \LargestReport{} originals in the largest bundle, and \DistinctControls{} distinct controls, one used in as many as \MaximumReuse{} comparisons. Clustering addresses dependence in estimated uncertainty but cannot repair weak comparisons. The interval for the difference spans zero under each sample restriction (Table~\ref{tab:sensitivity}). Each restriction changes the population being described.
+
+\section{More replication attempts}
+We repeated the direct comparison using the December 22, 2026 FLoRA snapshot. We kept the citation cutoff, publication-age requirement, and follow-up window fixed. The updated sample contains \ExpandedN{} originals. Among the \Entered{} entrants, \NewDOI{} have DOIs absent from the earlier replication roster. The others were already listed but now qualify under the screens. Another \Exited{} papers drop out. A revised assessment label or an earlier report can change eligibility. This exercise updates a substantially overlapping sample.
+
+\begin{table}[htbp]
+\centering
+\caption{Citation growth in the updated registry.}
+\label{tab:expanded}
+\small
+\input{../tabs/expanded.tex}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize
+The windows, comparison groups, and 95\% intervals follow Table~\ref{tab:attempts}. The last row removes the largest connected report bundle before comparing within pairs of years.
+\end{minipage}
+\end{table}
+
+Of these papers, \ExpandedOverlap{} contribute to the comparison within pairs of years. The estimated difference is \ExpandedEstimate{} annual citations per paper, and \ExpandedOmit{} after removing the largest report bundle. The earlier growth gap has the opposite sign (Table~\ref{tab:expanded}). Its interval includes zero and sizable differences in either direction.
+
+Comparing papers in the very same report holds the publication occasion fixed. Among papers with one selected report, only \MixedReports{} reports cover both outcomes, contributing \MixedPapers{} papers. The within-report difference is \WithinReport{} across publication and \BeforeReport{} in the earlier period, using the same group weights as above. One report supplies \ReportShare\% of the weight. We treat these comparisons as descriptive.
 
 \section{What the comparison establishes}
 The direct and peer-adjusted intervals both include a decline and a gain of two annual citations per paper. Even a narrower interval would leave a separate problem. If the originals were already gaining on their controls, some of the subsequent increase could have occurred without a report. The large baseline gaps, possible earlier disclosure, and differences in why particular papers were replicated remain unresolved.

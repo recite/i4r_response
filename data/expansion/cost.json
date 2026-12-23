@@ -1,0 +1,8 @@
+{
+  "allowed_paid_usd": 0.5,
+  "provider_reported_prepaid_debit": 0.0213000000000019,
+  "unreconciled_paid_reservations": 0.0706999999999981,
+  "pending_paid_reservation": 0,
+  "daily_usage_increase": 0,
+  "qualification": "Account-level changes; unconfirmed reservations consume the cap and are not verified charges."
+}

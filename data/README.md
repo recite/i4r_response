@@ -106,3 +106,27 @@ when the index changes. `pilot/extra.csv` holds the additional candidates and
 `make analysis` offline to regenerate `data/derived/pilot.rds`.
 It fits using years −5 through −3 and evaluates levels and changes in years
 −2 and −1. Each comparison uses the same original under both designs.
+
+## Updated replication attempts
+
+The [December 22 FLoRA snapshot](https://github.com/forrtproject/flora-validation/blob/588c531d6e33d63cdef899d2605bd244cdf104f8/output/flora.csv)
+provides the replication links under `expansion/`. The same FLoRA attribution
+and license above apply. We select bibliographic fields and source outcomes,
+normalize DOIs, and rebuild first events. Snapshot-specific row numbers can
+change, so we compare papers by original DOI. The direct analysis needs no
+external matches. The earlier journal-peer results retain their original roster.
+
+`make analysis` uses the supplied metadata and histories. The updated analysis
+reuses a history only when paper and OpenAlex identifiers agree. The additional
+annual counts and receipts cover the other 212 originals. For source refreshes,
+`scripts/17_expand_sources.R --fetch` uses gh and the pinned checksum, and
+`scripts/18_expand_histories.R --fetch` caches additional histories. These
+optional steps share the spending ledger in `expansion/cost.json`. Reservations
+are conservative upper bounds. Metadata and citation counts can change on a
+later retrieval.
+
+In `data/derived/expanded.rds`, inspect `entered`, `exited`, and `registry` for
+sample changes, `estimates` for the two-period comparisons, and `reports` for
+each report contributing both outcomes. The report comparison excludes papers
+with multiple selected reports. The same original never contributes twice to
+one estimate.
