@@ -91,7 +91,11 @@ The receipt for each paper records its URL, retrieval time and checksum.
 The December request accounting is in `raw/replications/refresh_cost.json`.
 Do not add overlapping account-level measurements to the request counts.
 
-The main analysis needs only the saved CSV files. The online steps are separate.
+The citation growth estimates use the saved CSV files. To run `make analysis`,
+also keep `expansion/citing.rds` and `expansion/crossref_check.rds` for the
+co-citation analysis. Both files are in the repository.
+
+The online steps are separate.
 `collection/02_refresh_controls.R` caches missing responses in batches and
 `collection/03_import_histories.R` verifies and incorporates them offline.
 The collector defaults to zero prepaid credit. Run only one collector at a time.
